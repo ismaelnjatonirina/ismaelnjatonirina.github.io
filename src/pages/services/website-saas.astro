@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+
+const title = 'Website & SaaS';
+
+const subtitle =
+	'Websites, client portals, and SaaS products designed around what your customers need to do.';
+
+const problems = [
+	'Your website no longer reflects the quality or direction of your work.',
+	'Visitors cannot quickly find the information or next step they need.',
+	'Your current site or platform is difficult to update and extend.',
+];
+
+const process = [
+	{
+		step: '01',
+		title: 'Set the direction',
+		time: '1-3 days',
+		text: 'We agree on the audience, the main tasks, and what the first release needs to include.',
+		points: ['Clarify the brief', 'Review existing content', 'Prioritize features', 'Choose the technical approach'],
+	},
+	{
+		step: '02',
+		title: 'Design the experience',
+		time: '4-6 days',
+		text: 'I shape the page structure and interface so visitors can understand and use the product.',
+		points: ['Page structure', 'Responsive layouts', 'Key user journeys', 'Visual direction'],
+	},
+	{
+		step: '03',
+		title: 'Build the product',
+		time: '2-4 weeks',
+		text: 'I develop the site or application, including the integrations and content tools in scope.',
+		points: ['Astro, React, or Next.js', 'CMS or dashboard', 'Search-friendly structure', 'Performance checks'],
+	},
+	{
+		step: '04',
+		title: 'Test and launch',
+		time: '1-2 days',
+		text: 'We check the important journeys, deploy the product, and cover the basics of maintaining it.',
+		points: ['Cross-device checks', 'Deployment', 'Content handover', 'Post-launch support'],
+	},
+];
+
+const offers = [
+	{
+		name: 'Landing page',
+		price: 8000,
+		description: 'A focused page for a clear offer, campaign, or product launch.',
+		features: ['Single-page layout', 'Responsive design', 'Contact or enquiry form', 'Page titles and metadata'],
+	},
+	{
+		name: 'Business website',
+		price: 20000,
+		description: 'A multi-page site that can grow as your services and content change.',
+		features: ['Up to five pages', 'CMS-ready structure', 'Search-friendly setup', 'Performance checks'],
+		popular: true,
+	},
+	{
+		name: 'SaaS or client portal',
+		price: 42000,
+		description: 'A starting scope for a dashboard, client portal, or custom web application.',
+		features: ['Authentication', 'Dashboard', 'Database integration', 'Admin tools'],
+	},
+];
+---
+
+<BaseLayout title={`${title} Services | Ismael NJATONIRINA`} description={subtitle}>
+	<ServiceDetail
+		title={title}
+		kicker="Website & SaaS"
+		subtitle={subtitle}
+		heroText="Make your offer easier to understand, and make the next step easier to take."
+		problems={problems}
+		process={process}
+		offers={offers}
+	/>
+</BaseLayout>

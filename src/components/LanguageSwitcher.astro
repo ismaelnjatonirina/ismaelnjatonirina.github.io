@@ -1,0 +1,117 @@
+---
+const currentPath = Astro.url.pathname;
+
+const getPath = (lang: 'en' | 'fr') => {
+	if (lang === 'en') return currentPath.replace(/^\/fr(?=\/|$)/, '') || '/';
+	if (currentPath === '/fr' || currentPath.startsWith('/fr/')) return currentPath;
+	if (/^\/services\/[^/]+\/?$/.test(currentPath) || currentPath.startsWith('/work/')) {
+		return currentPath.startsWith('/services/') ? '/fr/service/' : '/fr/work/';
+	}
+	return `/fr${currentPath === '/' ? '/' : currentPath}`;
+};
+
+const isFrench = currentPath.startsWith('/fr');
+---
+
+<div class="language-switcher" translate="no">
+	<button class="lang-button" type="button" aria-label={isFrench ? 'Changer de langue' : 'Change language'}>
+		<img
+            src={isFrench ? "/flags/france.svg" : "/flags/english.svg"}
+            alt=""
+            class="flag"
+        />
+        <strong>{isFrench ? "FR" : "EN"}</strong>
+	</button>
+
+	<div class="lang-menu">
+		<a href={getPath('en')} data-translation-target="en">
+            <img src="/flags/english.svg" class="flag" alt="" />
+            English
+        </a>
+
+        <a href={getPath('fr')} data-translation-target="fr">
+            <img src="/flags/france.svg" class="flag" alt="" />
+            Français
+        </a>
+	</div>
+</div>
+
+<script>
+	import { initializeAutomaticTranslation } from '../i18n/autoTranslate';
+
+	initializeAutomaticTranslation();
+</script>
+
+<style>
+	.language-switcher {
+		position: relative;
+	}
+
+	.lang-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 999rem;
+		padding: 0.45rem 0.7rem;
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		color: var(--gray-100);
+		font: inherit;
+		font-weight: 800;
+		cursor: pointer;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.chevron {
+		color: var(--gray-400);
+		font-size: 0.8rem;
+	}
+
+	.lang-menu {
+		position: absolute;
+		top: calc(100% + 0.6rem);
+		right: 0;
+		min-width: 9rem;
+		display: grid;
+		gap: 0.25rem;
+		padding: 0.5rem;
+		border-radius: 1rem;
+		border: 1px solid var(--gray-800);
+		background: radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-lg);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(8px);
+		transition: 0.25s ease;
+		z-index: 99999;
+	}
+    .flag{
+        width:22px;
+        height:22px;
+        border-radius:50%;
+        object-fit:cover;
+        flex-shrink:0;
+    }
+	.language-switcher:hover .lang-menu,
+	.language-switcher:focus-within .lang-menu {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+	}
+
+	.lang-menu a {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.65rem 0.75rem;
+		border-radius: 0.75rem;
+		color: var(--gray-200);
+		text-decoration: none;
+		font-weight: 700;
+	}
+
+	.lang-menu a:hover {
+		background: var(--accent-subtle-overlay);
+		color: var(--gray-0);
+	}
+</style>

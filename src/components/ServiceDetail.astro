@@ -1,0 +1,544 @@
+---
+import CallToAction from './CallToAction.astro';
+import Icon from './Icon.astro';
+
+interface ProcessItem {
+	step: string;
+	title: string;
+	time: string;
+	text: string;
+	points: string[];
+}
+
+interface Offer {
+	name: string;
+	price: number;
+	description: string;
+	features: string[];
+	popular?: boolean;
+}
+
+interface Props {
+	title: string;
+	kicker: string;
+	subtitle: string;
+	heroText: string;
+	problems: string[];
+	process: ProcessItem[];
+	offers: Offer[];
+}
+
+const { title, kicker, subtitle, heroText, problems, process, offers } = Astro.props;
+const MUR_PER_EUR = 51.39;
+---
+
+<main class="service-detail">
+	<section class="detail-hero wrapper">
+		<a href="/service/" class="back-link"><span aria-hidden="true">←</span> Back to services</a>
+
+		<div class="hero-grid">
+			<div class="hero-copy">
+				<div class="badge">
+					<span></span>
+					{kicker}
+				</div>
+
+				<h1>{title}</h1>
+				<p>{subtitle}</p>
+
+				<div class="hero-actions">
+					<CallToAction href="/contact/">
+						Start a project
+						<Icon icon="arrow-right" size="1.2em" />
+					</CallToAction>
+
+					<a href="#process" class="secondary-link">See process</a>
+				</div>
+			</div>
+
+			<div class="hero-visual">
+				<div class="visual-card main-card">
+					<p>Project focus</p>
+					<strong>{heroText}</strong>
+				</div>
+
+				<div class="mini-grid">
+					<div>Plan</div>
+					<div>Design</div>
+					<div>Build</div>
+					<div>Launch</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrapper section-block">
+		<div class="section-header">
+			<p class="eyebrow">Where this helps</p>
+			<h2>Is this getting in the way?</h2>
+		</div>
+
+		<div class="problem-grid">
+			{problems.map((problem: string) => <div class="problem-card">{problem}</div>)}
+		</div>
+	</section>
+
+	<section id="process" class="wrapper section-block">
+		<div class="section-header">
+			<p class="eyebrow">How it works</p>
+			<h2>A clear route from first conversation to launch.</h2>
+		</div>
+
+		<div class="timeline">
+			{
+				process.map((item: ProcessItem) => (
+					<div class="timeline-item">
+						<div class="number">{item.step}</div>
+
+						<div class="timeline-card">
+							<div class="timeline-head">
+								<h3>{item.title}</h3>
+								<span>{item.time}</span>
+							</div>
+
+							<p>{item.text}</p>
+
+							<ul>
+								{item.points.map((point: string) => <li>{point}</li>)}
+							</ul>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="wrapper section-block">
+		<div class="section-header">
+			<p class="eyebrow">Project starting points</p>
+			<h2>Choose a starting point. We can refine the scope together.</h2>
+		</div>
+
+		<div class="pricing-grid">
+			{
+				offers.map((offer: Offer) => (
+					<div class:list={['price-card', { popular: offer.popular }]}>
+						{offer.popular && <div class="popular-badge">Common choice</div>}
+
+						<h3>{offer.name}</h3>
+						<p>{offer.description}</p>
+
+						<div class="price">
+							From MUR {offer.price.toLocaleString('en-US')}
+							<span class="price-euro">(≈ €{Math.round(offer.price / MUR_PER_EUR).toLocaleString('en-US')})</span>
+						</div>
+
+						<ul>
+							{offer.features.map((feature) => <li>{feature}</li>)}
+						</ul>
+
+						<a href="/contact/" class="price-link">Discuss this option</a>
+					</div>
+				))
+			}
+		</div>
+		<p class="price-note">Euro equivalents are indicative, based on 1 EUR ≈ 51.39 MUR, and may vary with the exchange rate.</p>
+	</section>
+</main>
+
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	gsap.from('.hero-copy > *', {
+		y: 35,
+		opacity: 0,
+		duration: 1,
+		stagger: 0.12,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.hero-visual', {
+		y: 40,
+		opacity: 0,
+		scale: 0.96,
+		duration: 1.2,
+		delay: 0.2,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.problem-card, .timeline-item, .price-card', {
+		y: 45,
+		opacity: 0,
+		duration: 1,
+		stagger: 0.12,
+		ease: 'power3.out',
+		scrollTrigger: {
+			trigger: '.section-block',
+			start: 'top 75%',
+		},
+	});
+
+	gsap.to('.main-card', {
+		y: -12,
+		duration: 2.5,
+		repeat: -1,
+		yoyo: true,
+		ease: 'sine.inOut',
+	});
+
+	gsap.to('.mini-grid div', {
+		y: -8,
+		duration: 2,
+		repeat: -1,
+		yoyo: true,
+		stagger: 0.18,
+		ease: 'sine.inOut',
+	});
+</script>
+
+<style>
+	.service-detail {
+		overflow: hidden;
+	}
+
+	.detail-hero {
+		padding-top: 2rem;
+		padding-bottom: 5rem;
+	}
+
+	.back-link {
+		display: inline-block;
+		margin-bottom: 2rem;
+		color: var(--gray-300);
+		text-decoration: none;
+	}
+
+	.back-link:hover {
+		color: var(--accent-regular);
+	}
+
+	.back-link:focus-visible,
+	.secondary-link:focus-visible {
+		outline: 3px solid var(--accent-regular);
+		outline-offset: 4px;
+		border-radius: 0.25rem;
+	}
+
+	.hero-grid {
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.hero-copy {
+		max-width: 48rem;
+	}
+
+	.badge {
+		width: fit-content;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		margin-bottom: 2rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+		color: var(--gray-100);
+	}
+
+	.badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 6.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.06em;
+		margin-bottom: 1.5rem;
+		max-width: 12ch;
+	}
+
+	.hero-copy > p {
+		color: var(--gray-300);
+		font-size: clamp(1.1rem, 2vw, 1.35rem);
+		line-height: 1.6;
+		max-width: 42rem;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+
+	.secondary-link {
+		color: var(--gray-200);
+		text-decoration: none;
+		padding: 0.9rem 1rem;
+	}
+
+	.secondary-link:hover {
+		color: var(--accent-regular);
+	}
+
+	.hero-visual {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.visual-card,
+	.mini-grid div,
+	.problem-card,
+	.timeline-card,
+	.price-card {
+		border: 1px solid var(--gray-800);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.main-card {
+		min-height: 18rem;
+		border-radius: 2rem;
+		padding: 2rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+	}
+
+	.main-card p {
+		color: var(--accent-regular);
+		font-weight: 700;
+		margin-bottom: 1rem;
+	}
+
+	.main-card strong {
+		font-size: var(--text-2xl);
+		line-height: 1.1;
+		color: var(--gray-0);
+	}
+
+	.price-card:focus-within {
+		border-color: var(--accent-regular);
+	}
+
+	.mini-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1rem;
+	}
+
+	.mini-grid div {
+		border-radius: 1.25rem;
+		padding: 1.25rem;
+		color: var(--gray-200);
+		font-weight: 700;
+	}
+
+	.section-block {
+		padding-block: 5rem;
+	}
+
+	.section-header {
+		max-width: 44rem;
+		margin-bottom: 2rem;
+	}
+
+	.eyebrow {
+		color: var(--accent-regular);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-size: var(--text-sm);
+		margin-bottom: 0.75rem;
+	}
+
+	.section-header h2 {
+		font-size: clamp(2rem, 5vw, 4rem);
+		line-height: 1;
+		letter-spacing: -0.04em;
+	}
+
+	.problem-grid,
+	.pricing-grid {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.problem-card {
+		padding: 1.5rem;
+		border-radius: 1.25rem;
+		color: var(--gray-200);
+		line-height: 1.6;
+	}
+
+	.timeline {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.timeline-item {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.number {
+		width: 5rem;
+		height: 5rem;
+		display: grid;
+		place-items: center;
+		border-radius: 1.25rem;
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		font-size: var(--text-2xl);
+		font-weight: 800;
+		box-shadow: var(--shadow-md);
+	}
+
+	.timeline-card {
+		padding: 1.5rem;
+		border-radius: 1.5rem;
+	}
+
+	.timeline-head {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.timeline-head h3 {
+		font-size: var(--text-2xl);
+	}
+
+	.timeline-head span {
+		color: var(--gray-300);
+		background: rgba(255, 255, 255, 0.06);
+		padding: 0.4rem 0.75rem;
+		border-radius: 999rem;
+	}
+
+	.timeline-card p,
+	.timeline-card li {
+		color: var(--gray-300);
+		line-height: 1.6;
+	}
+
+	.timeline-card ul,
+	.price-card ul {
+		margin-top: 1.25rem;
+		display: grid;
+		gap: 0.65rem;
+		padding-left: 1.1rem;
+	}
+
+	.price-card {
+		position: relative;
+		border-radius: 2rem;
+		padding: 2rem;
+		color: var(--gray-0);
+	}
+
+	.price-card.popular {
+		border-color: var(--accent-regular);
+		transform: translateY(-0.5rem);
+		box-shadow: var(--shadow-md);
+	}
+
+	.popular-badge {
+		position: absolute;
+		top: -0.9rem;
+		left: 50%;
+		transform: translateX(-50%);
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		border-radius: 999rem;
+		padding: 0.4rem 0.85rem;
+		font-size: var(--text-sm);
+		font-weight: 800;
+	}
+
+	.price-card h3 {
+		font-size: var(--text-2xl);
+		margin-bottom: 0.75rem;
+	}
+
+	.price-card p,
+	.price-card li {
+		color: var(--gray-300);
+		line-height: 1.6;
+	}
+
+	.price {
+		font-size: var(--text-4xl);
+		font-weight: 900;
+		margin: 1.5rem 0;
+		color: var(--gray-0);
+	}
+
+	.price-euro {
+		display: block;
+		margin-top: 0.35rem;
+		color: var(--gray-300);
+		font-size: var(--text-lg);
+		font-weight: 600;
+	}
+
+	.price-note {
+		margin-top: 1rem;
+		color: var(--gray-400);
+		font-size: var(--text-sm);
+	}
+
+	.price-link {
+		display: block;
+		margin-top: 2rem;
+		text-align: center;
+		padding: 0.9rem 1rem;
+		border-radius: 999rem;
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		text-decoration: none;
+		font-weight: 800;
+	}
+
+	.price-link:focus-visible {
+		outline: 3px solid var(--gray-0);
+		outline-offset: 4px;
+	}
+
+	@media (min-width: 50em) {
+		.hero-grid {
+			grid-template-columns: 1.05fr 0.95fr;
+		}
+
+		.problem-grid,
+		.pricing-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.timeline-item {
+			grid-template-columns: 6rem 1fr;
+			align-items: start;
+		}
+	}
+
+	@media (max-width: 50em) {
+		.price-card.popular {
+			transform: none;
+		}
+	}
+</style>

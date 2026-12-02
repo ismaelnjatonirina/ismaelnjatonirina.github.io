@@ -1,0 +1,515 @@
+---
+import CallToAction from './CallToAction.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	img: string;
+	img_alt: string;
+	tags: string[];
+}
+
+const { title, description, img, img_alt, tags } = Astro.props as Props;
+---
+
+<article class="case-study">
+	<header class="case-hero wrapper">
+		<a href="/work/" class="back-link"><span aria-hidden="true">←</span> All projects</a>
+
+		<div class="case-badge">
+			<span></span>
+			Case Study
+		</div>
+
+		<h1>{title}</h1>
+		<p>{description}</p>
+
+		<div class="case-tags">
+			{tags.map((tag: string) => <span>{tag}</span>)}
+		</div>
+	</header>
+
+	<section class="wrapper">
+		<button
+			class="hero-image js-open-modal"
+			type="button"
+			aria-label={`Open a larger image of ${title}`}
+		>
+            <img src={img} alt={img_alt} />
+            <span class="zoom-hint">Tap or click to enlarge</span>
+        </button>
+
+        <div
+			class="image-modal js-image-modal"
+			role="dialog"
+			aria-modal="true"
+			aria-label={`Image preview: ${title}`}
+			aria-hidden="true"
+			tabindex="-1"
+		>
+            <button class="modal-close js-close-modal" type="button" aria-label="Close preview">×</button>
+            <img src={img} alt={img_alt} />
+        </div>
+	</section>
+
+	<section class="wrapper case-grid">
+		<main class="case-content">
+			<slot />
+		</main>
+
+		<aside class="case-sidebar">
+			<div class="sidebar-card">
+				<h3>Technologies</h3>
+				<div class="sidebar-tags">
+					{tags.map((tag: string) => <span>{tag}</span>)}
+				</div>
+			</div>
+
+			<div class="sidebar-card cta-card">
+				<h3>Have a project in mind?</h3>
+				<p>Tell me what you are trying to build and what is getting in the way. We can work out a sensible first step.</p>
+
+				<CallToAction href="/contact/">
+					Discuss a project
+					<Icon icon="arrow-right" size="1.1em" />
+				</CallToAction>
+			</div>
+		</aside>
+	</section>
+</article>
+
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	function animateCaseStudy() {
+		const hero = document.querySelector<HTMLElement>('.case-hero');
+		if (!hero || hero.dataset.animated === 'true') return;
+
+		hero.dataset.animated = 'true';
+
+		gsap.from('.case-hero > *', {
+			y: 35,
+			opacity: 0,
+			duration: 1,
+			stagger: 0.12,
+			ease: 'power3.out',
+		});
+
+		gsap.from('.hero-image', {
+			y: 45,
+			opacity: 0,
+			scale: 0.96,
+			duration: 1.1,
+			delay: 0.2,
+			ease: 'power3.out',
+		});
+
+		gsap.from('.case-content > *', {
+			y: 35,
+			opacity: 0,
+			duration: 0.9,
+			stagger: 0.08,
+			ease: 'power3.out',
+			scrollTrigger: {
+				trigger: '.case-grid',
+				start: 'top 78%',
+				once: true,
+			},
+		});
+
+		gsap.from('.sidebar-card', {
+			x: 35,
+			opacity: 0,
+			duration: 0.9,
+			stagger: 0.12,
+			ease: 'power3.out',
+			scrollTrigger: {
+				trigger: '.case-sidebar',
+				start: 'top 82%',
+				once: true,
+			},
+		});
+	}
+
+	document.addEventListener('astro:load', animateCaseStudy);
+	animateCaseStudy();
+
+	let modalTrigger: HTMLElement | null = null;
+
+	function closeImageModal() {
+		const imageModal = document.querySelector<HTMLElement>('.js-image-modal');
+		if (!imageModal?.classList.contains('is-open')) return;
+
+		imageModal.classList.remove('is-open');
+		imageModal.setAttribute('aria-hidden', 'true');
+		document.body.style.overflow = '';
+		modalTrigger?.focus();
+		modalTrigger = null;
+	}
+
+	document.addEventListener('click', (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+
+		const openButton = target.closest('.js-open-modal');
+		if (openButton instanceof HTMLButtonElement) {
+			const imageModal = document.querySelector<HTMLElement>('.js-image-modal');
+			if (!imageModal) return;
+
+			modalTrigger = openButton;
+			imageModal.classList.add('is-open');
+			imageModal.setAttribute('aria-hidden', 'false');
+			document.body.style.overflow = 'hidden';
+			imageModal.querySelector<HTMLButtonElement>('.js-close-modal')?.focus();
+
+			const modalImage = imageModal.querySelector('img');
+			if (modalImage) {
+				gsap.fromTo(
+					modalImage,
+					{ scale: 0.94, opacity: 0 },
+					{ scale: 1, opacity: 1, duration: 0.35, ease: 'power3.out' },
+				);
+			}
+
+			return;
+		}
+
+		const imageModal = document.querySelector('.js-image-modal');
+		if (target.closest('.js-close-modal') || target === imageModal) {
+			closeImageModal();
+		}
+	});
+
+	window.addEventListener('keydown', (event) => {
+		const imageModal = document.querySelector<HTMLElement>('.js-image-modal');
+		if (!imageModal?.classList.contains('is-open')) return;
+
+		if (event.key === 'Escape') {
+			closeImageModal();
+		} else if (event.key === 'Tab') {
+			event.preventDefault();
+			imageModal.querySelector<HTMLButtonElement>('.js-close-modal')?.focus();
+		}
+	});
+
+	document.addEventListener('astro:before-swap', () => {
+		const imageModal = document.querySelector<HTMLElement>('.js-image-modal');
+		if (imageModal?.classList.contains('is-open')) {
+			imageModal.classList.remove('is-open');
+			imageModal.setAttribute('aria-hidden', 'true');
+			document.body.style.overflow = '';
+			modalTrigger = null;
+		}
+	});
+</script>
+
+<style>
+	.case-study {
+		overflow: hidden;
+	}
+
+	.case-hero {
+		text-align: center;
+		max-width: 62rem;
+		padding-top: 2rem;
+		padding-bottom: 4rem;
+	}
+
+	.back-link {
+		display: inline-block;
+		margin-bottom: 2rem;
+		color: var(--gray-300);
+		text-decoration: none;
+	}
+
+	.back-link:hover {
+		color: var(--accent-regular);
+	}
+
+	.back-link:focus-visible {
+		outline: 3px solid var(--accent-regular);
+		outline-offset: 4px;
+		border-radius: 0.25rem;
+	}
+
+	.case-badge {
+		width: fit-content;
+		margin: 0 auto 1.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+	}
+
+	.case-badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+	}
+
+	h1 {
+		font-size: clamp(2.25rem, 8vw, 7rem);
+		line-height: 0.9;
+		letter-spacing: -0.07em;
+		margin-bottom: 1.5rem;
+		overflow-wrap: anywhere;
+	}
+
+	.case-hero > p {
+		max-width: 45rem;
+		margin: 0 auto;
+		color: var(--gray-300);
+		font-size: clamp(1.1rem, 2vw, 1.35rem);
+		line-height: 1.6;
+	}
+
+	.case-tags,
+	.sidebar-tags {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.65rem;
+		margin-top: 2rem;
+	}
+
+	.case-tags span,
+	.sidebar-tags span {
+		padding: 0.55rem 0.85rem;
+		border-radius: 999rem;
+		background: rgba(255, 255, 255, 0.08);
+		color: var(--gray-100);
+		font-size: var(--text-sm);
+		font-weight: 700;
+	}
+
+     .hero-image {
+        position: relative;
+        width: 100%;
+        padding: 0;
+        border: 1px solid var(--gray-800);
+        border-radius: 2rem;
+        background:
+            radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 35%),
+            var(--gray-999);
+        box-shadow:
+            0 24px 80px rgba(0, 0, 0, 0.35),
+            0 0 45px rgba(137, 80, 255, 0.16);
+        overflow: hidden;
+        cursor: zoom-in;
+    }
+
+	.hero-image:focus-visible {
+		outline: 3px solid var(--accent-regular);
+		outline-offset: 4px;
+	}
+
+    .hero-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+    }
+
+    .zoom-hint {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 999rem;
+        background: rgba(0, 0, 0, 0.55);
+        color: white;
+        font-size: var(--text-sm);
+        backdrop-filter: blur(12px);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: 0.3s ease;
+    }
+
+    .hero-image:hover .zoom-hint {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+	.hero-image:focus-visible .zoom-hint {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+    .image-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: none;
+        place-items: center;
+        padding: 2rem;
+        background: rgba(0, 0, 0, 0.86);
+        backdrop-filter: blur(18px);
+    }
+
+	.image-modal:focus {
+		outline: none;
+	}
+
+    .image-modal.is-open {
+        display: grid;
+    }
+
+    .image-modal img {
+        max-width: min(96vw, 1400px);
+        max-height: 90vh;
+        width: auto;
+        height: auto;
+        border-radius: 1.5rem;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-close {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 3rem;
+        height: 3rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+    }
+
+	.modal-close:focus-visible {
+		outline: 3px solid var(--accent-regular);
+		outline-offset: 4px;
+	}
+
+	.case-grid {
+		display: grid;
+		gap: 3rem;
+		padding-block: 5rem;
+	}
+
+	.case-content {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.case-content :global(h1),
+	.case-content :global(h2) {
+		font-size: clamp(2rem, 5vw, 4rem);
+		line-height: 1;
+		letter-spacing: -0.05em;
+		margin-top: 2rem;
+	}
+
+	.case-content :global(h3) {
+		font-size: var(--text-2xl);
+		margin-top: 1.5rem;
+		color: var(--gray-0);
+	}
+
+	.case-content :global(p),
+	.case-content :global(li) {
+		color: var(--gray-300);
+		line-height: 1.8;
+		font-size: var(--text-md);
+	}
+
+	.case-content :global(blockquote) {
+		padding: 2rem;
+		border-radius: 1.5rem;
+		border: 1px solid var(--accent-regular);
+		background: var(--accent-subtle-overlay);
+		color: var(--gray-0);
+		font-size: var(--text-xl);
+		font-weight: 700;
+	}
+
+	.case-content :global(hr) {
+		border: 0;
+		border-top: 1px solid var(--gray-800);
+		margin: 2rem 0;
+	}
+
+	.case-sidebar {
+		display: grid;
+		gap: 1rem;
+		align-self: start;
+	}
+
+	.sidebar-card {
+		padding: 1.5rem;
+		border-radius: 1.5rem;
+		border: 1px solid var(--gray-800);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.sidebar-card h3 {
+		margin-bottom: 1rem;
+		font-size: var(--text-lg);
+	}
+
+	.sidebar-card p,
+	.sidebar-card li {
+		color: var(--gray-300);
+		line-height: 1.6;
+	}
+
+	.sidebar-card ul {
+		display: grid;
+		gap: 0.7rem;
+		padding-left: 1.2rem;
+	}
+
+	.cta-card {
+		border-color: var(--accent-regular);
+	}
+
+	.cta-card p {
+		margin-bottom: 1.25rem;
+	}
+
+	@media (min-width: 64em) {
+		.case-grid {
+			grid-template-columns: minmax(0, 1fr) 22rem;
+		}
+
+		.case-sidebar {
+			position: sticky;
+			top: 2rem;
+		}
+
+		.sidebar-tags {
+			justify-content: flex-start;
+		}
+	}
+
+	@media (hover: none) {
+		.zoom-hint {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (max-width: 40em) {
+		.image-modal {
+			padding: 1rem;
+		}
+
+		.image-modal img {
+			max-width: 94vw;
+		}
+	}
+</style>

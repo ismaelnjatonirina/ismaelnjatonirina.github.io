@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import Icon from '../../components/Icon.astro';
+
+const services = [
+	{
+		title: 'Automatisation & IA',
+		href: '/services/automation-ai/',
+		description: 'Reliez vos outils et automatisez les tâches répétitives, avec l’IA lorsqu’elle répond à un besoin précis.',
+		points: ['Réduire les tâches manuelles', 'Relier vos applications', 'Utiliser l’IA à bon escient'],
+	},
+	{
+		title: 'Sites web & SaaS',
+		href: '/services/website-saas/',
+		description: 'Des sites, espaces clients et plateformes SaaS conçus selon les besoins de vos utilisateurs.',
+		points: ['Mise en page adaptée au mobile', 'Fondations favorables au référencement', 'Code conçu pour évoluer'],
+	},
+	{
+		title: 'Applications mobiles',
+		href: '/services/mobile-apps/',
+		description: 'Donnez forme à une idée de produit avec une application pratique sur Android et iOS.',
+		points: ['Développement Flutter', 'Interface pensée pour le mobile', 'Intégration Firebase et API'],
+	},
+];
+---
+
+<BaseLayout
+	title="Création web, mobile et automatisation | Ismael NJATONIRINA"
+	description="Sites web, plateformes SaaS, applications mobiles et automatisation métier, conçus selon vos besoins. Basé à Maurice, disponible à distance."
+>
+	<main class="service-page">
+		<section class="service-hero wrapper">
+			<div class="hero-content">
+				<div class="service-badge">
+					<span></span>
+					Ouvert à de nouveaux projets
+				</div>
+
+				<h1>Des outils numériques conçus pour votre activité.</h1>
+
+				<p>
+					Je développe des solutions autour d’un besoin concret : un site plus clair, une
+					application utile ou un processus qui ne repose plus sur des tâches répétitives.
+				</p>
+
+				<div class="hero-actions">
+					<CallToAction href="/fr/contact/">
+						Parlons de votre projet
+						<Icon icon="arrow-right" size="1.2em" />
+					</CallToAction>
+
+					<a class="secondary-link" href="#services">Voir les services</a>
+				</div>
+			</div>
+
+			<div class="hero-panel">
+				<div class="panel-card active">
+					<span>01</span>
+					<strong>Cadrage</strong>
+					<p>Nous définissons le besoin, les utilisateurs et une première étape réaliste.</p>
+				</div>
+
+				<div class="panel-card">
+					<span>02</span>
+					<strong>Conception</strong>
+					<p>Nous structurons le parcours avant de passer au développement.</p>
+				</div>
+
+				<div class="panel-card">
+					<span>03</span>
+					<strong>Développement</strong>
+					<p>Je développe, teste et prépare la solution à son utilisation.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="services" class="wrapper services-section">
+			<div class="section-header">
+				<p class="eyebrow">Mes domaines d’intervention</p>
+				<h2>Partons du problème à résoudre.</h2>
+			</div>
+
+			<div class="services-grid">
+				{
+					services.map((service) => (
+						<a href={service.href} class="service-card">
+							<div>
+								<h3>{service.title}</h3>
+								<p>{service.description}</p>
+							</div>
+
+							<ul>
+								{service.points.map((point) => (
+									<li>{point}</li>
+								))}
+							</ul>
+
+							<span class="card-link">
+								En savoir plus
+								<Icon icon="arrow-right" size="1em" />
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.service-page {
+		overflow: hidden;
+	}
+
+	.service-hero {
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+		min-height: calc(100vh - 11rem);
+		padding-top: 2rem;
+		padding-bottom: 5rem;
+	}
+
+	.hero-content {
+		max-width: 46rem;
+	}
+
+	.service-badge {
+		width: fit-content;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		margin-bottom: 2rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		color: var(--gray-100);
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+	}
+
+	.service-badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 6.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.06em;
+		max-width: 12ch;
+		margin-bottom: 1.5rem;
+	}
+
+	.hero-content > p {
+		color: var(--gray-300);
+		font-size: clamp(1.1rem, 2vw, 1.45rem);
+		line-height: 1.6;
+		max-width: 38rem;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+
+	.secondary-link {
+		color: var(--gray-200);
+		text-decoration: none;
+		padding: 0.9rem 1rem;
+	}
+
+	.secondary-link:hover {
+		color: var(--accent-regular);
+	}
+
+	.hero-panel {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.panel-card {
+		padding: 1.5rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1.5rem;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 160%);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.panel-card.active {
+		border-color: var(--accent-regular);
+		box-shadow: var(--shadow-md);
+	}
+
+	.panel-card span {
+		color: var(--accent-regular);
+		font-weight: 700;
+	}
+
+	.panel-card strong {
+		display: block;
+		margin: 0.75rem 0 0.35rem;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.panel-card p {
+		color: var(--gray-300);
+	}
+
+	.services-section {
+		padding-top: 3rem;
+		padding-bottom: 6rem;
+	}
+
+	.section-header {
+		max-width: 42rem;
+		margin-bottom: 2rem;
+	}
+
+	.eyebrow {
+		color: var(--accent-regular);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-size: var(--text-sm);
+		margin-bottom: 0.75rem;
+	}
+
+	.section-header h2 {
+		font-size: clamp(2rem, 5vw, 4rem);
+		line-height: 1;
+		letter-spacing: -0.04em;
+	}
+
+	.services-grid {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.service-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.75rem;
+		min-height: 20rem;
+		padding: 2rem;
+		border-radius: 1.75rem;
+		border: 1px solid var(--gray-800);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-sm);
+		text-decoration: none;
+		color: var(--gray-0);
+		transition:
+			transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+			border-color 0.8s ease,
+			box-shadow 0.8s ease;
+	}
+
+	.service-card:hover {
+		transform: translateY(-10px);
+		border-color: var(--accent-regular);
+		box-shadow: var(--shadow-md);
+	}
+
+	.service-card:focus-visible {
+		outline: 3px solid var(--accent-regular);
+		outline-offset: 4px;
+	}
+
+	.service-card h3 {
+		font-size: var(--text-2xl);
+		margin-bottom: 0.75rem;
+	}
+
+	.service-card p,
+	.service-card li {
+		color: var(--gray-300);
+		line-height: 1.6;
+	}
+
+	.service-card ul {
+		display: grid;
+		gap: 0.5rem;
+		padding-left: 1.1rem;
+	}
+
+	.card-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--accent-regular);
+		font-weight: 700;
+	}
+
+	@media (min-width: 50em) {
+		.service-hero {
+			grid-template-columns: 1.15fr 0.85fr;
+			padding-top: 4rem;
+		}
+
+		.services-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.panel-card:nth-child(2) {
+			transform: translateX(2rem);
+		}
+
+		.panel-card:nth-child(3) {
+			transform: translateX(4rem);
+		}
+	}
+
+	@media (max-width: 30em) {
+		.service-card {
+			min-height: 0;
+			padding: 1.5rem;
+		}
+	}
+</style>

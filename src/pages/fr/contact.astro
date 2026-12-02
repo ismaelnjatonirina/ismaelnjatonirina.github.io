@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title="Contact" description="Contact Ismael NJATONIRINA">
+	<main class="contact-page wrapper">
+		<section class="contact-hero">
+			<a href="/" class="back-link">← Back home</a>
+
+			<div class="badge">
+				<span></span>
+				Get a response in 24hrs
+			</div>
+
+			<h1>Tell me about your project.</h1>
+			<p>Fill the form below and I will get back to you as soon as possible.</p>
+		</section>
+
+		<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+			<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+			<input type="hidden" name="subject" value="New message from Ismael Portfolio" />
+			<input type="hidden" name="from_name" value="Ismael Portfolio" />
+			<input>
+                type="hidden" 
+                name="redirect" 
+                value="http://localhost:3000/contact-success/" 
+                <!-- Lors du deploiement sur Vercel, remplacer par:  
+                <input
+                    type="hidden"
+                    name="redirect"
+                    value="https://ton-domaine.vercel.app/contact-success/" -->
+            </input>
+            
+/>
+			<input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+			<div class="field">
+				<label for="name">Name</label>
+				<input id="name" name="name" type="text" placeholder="Your full name" required />
+			</div>
+
+			<div class="field">
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" placeholder="your@email.com" required />
+			</div>
+
+			<div class="field">
+				<label for="service">Service needed</label>
+				<select id="service" name="service" required>
+					<option value="">Select a service</option>
+					<option value="Automation & AI">Automation & AI</option>
+					<option value="Website & SaaS">Website & SaaS</option>
+					<option value="Mobile Apps">Mobile Apps</option>
+				</select>
+			</div>
+
+			<div class="field">
+				<label for="budget">Budget</label>
+				<select id="budget" name="budget">
+				<option value="">Choisir un budget</option>
+				<option value="Moins de 10 000 MUR">Moins de 10 000 MUR</option>
+				<option value="10 000 - 24 999 MUR">10 000 - 24 999 MUR</option>
+				<option value="25 000 - 49 999 MUR">25 000 - 49 999 MUR</option>
+				<option value="50 000 MUR ou plus">50 000 MUR ou plus</option>
+				</select>
+			</div>
+
+			<div class="field full">
+				<label for="message">Project details</label>
+				<textarea
+					id="message"
+					name="message"
+					rows="7"
+					placeholder="Tell me about your idea, your goals, deadline, and what you need..."
+					required></textarea>
+			</div>
+
+			<button type="submit">
+				Send message
+				<span>→</span>
+			</button>
+		</form>
+	</main>
+</BaseLayout>
+
+<script>
+	import gsap from 'gsap';
+
+	gsap.from('.contact-hero > *', {
+		y: 30,
+		opacity: 0,
+		duration: 0.9,
+		stagger: 0.12,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.contact-form', {
+		y: 40,
+		opacity: 0,
+		scale: 0.97,
+		duration: 1,
+		delay: 0.25,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.field', {
+		y: 18,
+		opacity: 0,
+		duration: 0.8,
+		delay: 0.45,
+		stagger: 0.08,
+		ease: 'power3.out',
+	});
+
+	const fields = document.querySelectorAll('input, select, textarea');
+
+	fields.forEach((field) => {
+		field.addEventListener('focus', () => {
+			field.closest('.field')?.classList.add('is-active');
+		});
+
+		field.addEventListener('blur', () => {
+			field.closest('.field')?.classList.remove('is-active');
+		});
+	});
+</script>
+
+<style>
+	.contact-page {
+		padding-block: 3rem 7rem;
+	}
+
+	.contact-hero {
+		text-align: center;
+		max-width: 52rem;
+		margin: 0 auto 3rem;
+	}
+
+	.back-link {
+		display: inline-block;
+		margin-bottom: 2rem;
+		color: var(--gray-300);
+		text-decoration: none;
+		transition: color var(--theme-transition), transform 0.3s ease;
+	}
+
+	.back-link:hover {
+		color: var(--accent-regular);
+		transform: translateX(-4px);
+	}
+
+	.badge {
+		width: fit-content;
+		margin: 0 auto 2rem;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+	}
+
+	.badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+		animation: pulse-dot 1.8s infinite ease-in-out;
+	}
+
+	h1 {
+		font-size: clamp(3rem, 8vw, 6rem);
+		line-height: 0.95;
+		letter-spacing: -0.06em;
+		margin-bottom: 1.5rem;
+	}
+
+	.contact-hero p {
+		color: var(--gray-300);
+		font-size: var(--text-lg);
+		line-height: 1.6;
+	}
+
+	.contact-form {
+		max-width: 52rem;
+		margin: 0 auto;
+		display: grid;
+		gap: 1.25rem;
+		padding: 2rem;
+		border-radius: 2rem;
+		border: 1px solid var(--gray-800);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-md);
+	}
+
+	.field {
+		position: relative;
+		display: grid;
+		gap: 0.5rem;
+		transition: transform 0.35s ease;
+	}
+
+	.field.is-active {
+		transform: translateY(-3px);
+	}
+
+	label {
+		color: var(--gray-200);
+		font-weight: 700;
+	}
+
+	input,
+	select,
+	textarea {
+		width: 100%;
+		border: 1px solid var(--gray-700);
+		border-radius: 1rem;
+		padding: 0.95rem 1rem;
+		background: var(--gray-999);
+		color: var(--gray-0);
+		font: inherit;
+		transition:
+			border-color 0.3s ease,
+			box-shadow 0.3s ease,
+			transform 0.3s ease,
+			background-color 0.3s ease;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--gray-500);
+	}
+
+	input:focus,
+	select:focus,
+	textarea:focus {
+		outline: none;
+		border-color: var(--accent-regular);
+		box-shadow: 0 0 0 3px var(--accent-subtle-overlay);
+		background-color: rgba(255, 255, 255, 0.03);
+	}
+
+	textarea {
+		resize: vertical;
+		min-height: 11rem;
+	}
+
+	button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		border: 0;
+		border-radius: 999rem;
+		padding: 1rem 1.25rem;
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		font-weight: 800;
+		cursor: pointer;
+		transition:
+			transform 0.3s ease,
+			filter 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	button:hover {
+		transform: translateY(-3px);
+		filter: brightness(1.05);
+		box-shadow: var(--shadow-md);
+	}
+
+	button span {
+		transition: transform 0.3s ease;
+	}
+
+	button:hover span {
+		transform: translateX(4px);
+	}
+
+	@keyframes pulse-dot {
+		0%,
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+
+		50% {
+			transform: scale(1.35);
+			opacity: 0.65;
+		}
+	}
+
+	@media (min-width: 50em) {
+		.contact-form {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.full,
+		button {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

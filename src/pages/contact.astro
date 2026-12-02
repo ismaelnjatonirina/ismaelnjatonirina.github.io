@@ -1,0 +1,534 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact | Ismael NJATONIRINA" description="Start a project with Ismael NJATONIRINA">
+	<main class="contact-page wrapper">
+		<section class="contact-shell">
+			<aside class="contact-info">
+				<a href="/" class="back-link">← Back home</a>
+
+				<div class="badge">
+					<span></span>
+					Usually replies within 24 hours
+				</div>
+
+				<h1>Let’s build something valuable.</h1>
+
+				<p>
+					Tell me about your project, your goals and what you need. I’ll review your message and get back to you with the next steps.
+				</p>
+
+				<div class="info-grid">
+					<div class="info-card">
+						<span>📍</span>
+						<div>
+							<strong>Mauritius</strong>
+							<p>GMT+4 · Remote & onsite</p>
+						</div>
+					</div>
+
+					<div class="info-card">
+						<span>⚡</span>
+						<div>
+							<strong>Available</strong>
+							<p>For selected projects</p>
+						</div>
+					</div>
+
+					<div class="info-card">
+						<span>✉</span>
+						<div>
+							<strong>Email</strong>
+							<p>Use the form to reach me</p>
+						</div>
+					</div>
+				</div>
+			</aside>
+
+			<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+				<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+				<input type="hidden" name="subject" value="New message from Ismael Portfolio" />
+				<input type="hidden" name="from_name" value="Ismael Portfolio" />
+				<input type="hidden" name="redirect" value={`${Astro.url.origin}/contact-success/`} />
+				<input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
+
+				<div class="form-header">
+					<p>Project inquiry</p>
+					<h2>Send a message</h2>
+				</div>
+
+				<div class="field">
+					<span class="field-icon">👤</span>
+					<input id="name" name="name" type="text" placeholder=" " required />
+					<label for="name">Your name/Your company</label>
+				</div>
+
+				<div class="field">
+					<span class="field-icon">✉</span>
+					<input id="email" name="email" type="email" placeholder=" " required />
+					<label for="email">Email address</label>
+				</div>
+
+				<div class="field">
+					<span class="field-icon">⚙</span>
+					<select id="service" name="service" required>
+						<option value="" disabled selected>Select a service</option>
+						<option value="Automation & AI">Automation & AI</option>
+						<option value="Website & SaaS">Website & SaaS</option>
+						<option value="Mobile Apps">Mobile Apps</option>
+					</select>
+					<label for="service">Service needed</label>
+				</div>
+
+				<div class="field">
+					<span class="field-icon currency-icon">MUR</span>
+					<select id="budget" name="budget">
+						<option value="" disabled selected>Select a budget</option>
+						<option value="Less than MUR 10,000">Less than MUR 10,000</option>
+						<option value="MUR 10,000 - 24,999">MUR 10,000 - 24,999</option>
+						<option value="MUR 25,000 - 49,999">MUR 25,000 - 49,999</option>
+						<option value="MUR 50,000 or more">MUR 50,000 or more</option>
+					</select>
+					<label for="budget">Budget</label>
+				</div>
+
+				<div class="field full message-field">
+					<span class="field-icon">💬</span>
+					<textarea
+						id="message"
+						name="message"
+						rows="7"
+						placeholder=" "
+						required></textarea>
+					<label for="message">Project details: Tell me more about your activity and your expectations</label>
+				</div>
+
+				<button type="submit" class="submit-btn">
+					<span class="button-text">Send message</span>
+					<span class="button-arrow">→</span>
+				</button>
+			</form>
+		</section>
+	</main>
+</BaseLayout>
+
+<script>
+	import gsap from 'gsap';
+
+	document.addEventListener('DOMContentLoaded', () => {
+		gsap.from('.contact-info > *', {
+			y: 30,
+			opacity: 0,
+			duration: 0.9,
+			stagger: 0.1,
+			ease: 'power3.out',
+		});
+
+		gsap.from('.contact-form', {
+			y: 40,
+			opacity: 0,
+			scale: 0.97,
+			duration: 1,
+			delay: 0.2,
+			ease: 'power3.out',
+		});
+
+		gsap.from('.field, .submit-btn', {
+			y: 20,
+			opacity: 0,
+			duration: 0.75,
+			delay: 0.45,
+			stagger: 0.07,
+			ease: 'power3.out',
+		});
+
+		const fields = document.querySelectorAll('input:not([type="hidden"]), select, textarea');
+
+		fields.forEach((field) => {
+			field.addEventListener('focus', () => {
+				field.closest('.field')?.classList.add('is-active');
+			});
+
+			field.addEventListener('blur', () => {
+				field.closest('.field')?.classList.remove('is-active');
+			});
+		});
+
+		const form = document.querySelector('.contact-form');
+		const buttonText = document.querySelector('.button-text');
+
+		form?.addEventListener('submit', () => {
+			if (buttonText) buttonText.textContent = 'Sending...';
+		});
+	});
+</script>
+
+<style>
+	.contact-page {
+		padding-block: 3rem 7rem;
+	}
+
+	.contact-shell {
+		display: grid;
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.contact-info {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.back-link {
+		width: fit-content;
+		color: var(--gray-300);
+		text-decoration: none;
+		transition:
+			color 0.3s ease,
+			transform 0.3s ease;
+	}
+
+	.back-link:hover {
+		color: var(--accent-regular);
+		transform: translateX(-4px);
+	}
+
+	.badge {
+		width: fit-content;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+		color: var(--gray-100);
+		font-weight: 700;
+	}
+
+	.badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+		animation: pulse-dot 1.8s infinite ease-in-out;
+	}
+
+	h1 {
+		font-size: clamp(3rem, 8vw, 6.3rem);
+		line-height: 0.92;
+		letter-spacing: -0.07em;
+		max-width: 9ch;
+	}
+
+	.contact-info > p {
+		color: var(--gray-300);
+		font-size: clamp(1.05rem, 2vw, 1.25rem);
+		line-height: 1.7;
+		max-width: 38rem;
+	}
+
+	.info-grid {
+		display: grid;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.info-card {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem;
+		border-radius: 1.25rem;
+		border: 1px solid var(--contact-border);
+		background: var(--soft-card-bg);
+		box-shadow: var(--soft-card-shadow);
+	}
+
+	.info-card > span {
+		width: 2.5rem;
+		height: 2.5rem;
+		display: grid;
+		place-items: center;
+		border-radius: 999rem;
+		background: var(--accent-subtle-overlay);
+	}
+
+	.info-card strong {
+		color: var(--gray-0);
+	}
+
+	.info-card p {
+		color: var(--gray-400);
+		font-size: 0.9rem;
+		margin-top: 0.15rem;
+	}
+
+	.contact-form {
+		display: grid;
+		gap: 1.15rem;
+		padding: 1.35rem;
+		border-radius: 2rem;
+		border: 1px solid var(--contact-border);
+		background: var(--contact-background);
+		box-shadow: var(--contact-shadow);
+		transition:
+			background 0.35s ease,
+			border-color 0.35s ease,
+			box-shadow 0.35s ease;
+	}
+
+	.form-header {
+		margin-bottom: 0.5rem;
+	}
+
+	.form-header p {
+		color: var(--accent-regular);
+		font-size: 0.8rem;
+		font-weight: 900;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		margin-bottom: 0.35rem;
+	}
+
+	.form-header h2 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		line-height: 1;
+		letter-spacing: -0.05em;
+	}
+
+	.botcheck {
+		display: none !important;
+	}
+
+	.field {
+		position: relative;
+		transition: transform 0.3s ease;
+	}
+
+	.field.is-active {
+		transform: translateY(-3px);
+	}
+
+	.field-icon {
+		position: absolute;
+		left: 1rem;
+		top: 1.15rem;
+		z-index: 2;
+		color:var(--accent-regular);
+		opacity: 0.72;
+		pointer-events: none;
+	}
+
+	.currency-icon {
+		font-size: 0.72rem;
+		font-weight: 800;
+	}
+
+	input:not([type='hidden']),
+	select,
+	textarea {
+		width: 100%;
+		border: 1px solid var(--field-border);
+		border-radius: 1rem;
+		padding: 1.4rem 1rem 0.75rem 2.85rem;
+		background: var(--field-background);
+		color: var(--gray-0);
+		font: inherit;
+		backdrop-filter: blur(18px);
+		transition:
+			background 0.3s ease,
+			border-color 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	textarea {
+		min-height: 10rem;
+		resize: vertical;
+	}
+
+	select {
+		appearance: none;
+		-webkit-appearance: none;
+		-moz-appearance: none;
+		cursor: pointer;
+		color: var(--gray-0);
+	}
+
+	select option {
+		background: #111114;
+		color: #ffffff;
+	}
+
+	.field::after {
+		content: '';
+		position: absolute;
+		right: 1rem;
+		top: 1.2rem;
+		color: var(--gray-400);
+		pointer-events: none;
+	}
+
+	.field:has(select)::after {
+		content: '⌄';
+	}
+
+	label {
+		position: absolute;
+		left: 2.85rem;
+		top: 1rem;
+		color: #64748B;
+		font-size: 0.92rem;
+		font-weight: 700;
+		pointer-events: none;
+		transition:
+			transform 0.25s ease,
+			font-size 0.25s ease,
+			color 0.25s ease;
+	}
+
+	input:focus + label,
+	input:not(:placeholder-shown) + label,
+	textarea:focus + label,
+	textarea:not(:placeholder-shown) + label,
+	select:focus + label,
+	select:valid + label {
+		transform: translateY(-0.48rem);
+		font-size: 0.72rem;
+		color: var(--accent-regular);
+	}
+
+	input:not([type='hidden']):focus,
+	select:focus,
+	textarea:focus {
+		outline: none;
+		border-color: var(--accent-regular);
+		background: var(--field-background-focus);
+		box-shadow:
+			0 0 0 4px rgba(139, 92, 246, 0.16),
+			0 14px 36px rgba(0, 0, 0, 0.12);
+	}
+
+	.submit-btn {
+		position: relative;
+		min-height: 62px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		border: 0;
+		border-radius: 999rem;
+		padding: 1rem 1.25rem;
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		font: inherit;
+		font-weight: 900;
+		letter-spacing: 0.02em;
+		cursor: pointer;
+		overflow: hidden;
+		transition:
+			transform 0.3s ease,
+			filter 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	.submit-btn:hover {
+		transform: translateY(-3px);
+		filter: brightness(1.05);
+		box-shadow: var(--shadow-md);
+	}
+
+	.button-arrow {
+		transition: transform 0.3s ease;
+	}
+
+	.submit-btn:hover .button-arrow {
+		transform: translateX(4px);
+	}
+
+	@keyframes pulse-dot {
+		0%,
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+
+		50% {
+			transform: scale(1.35);
+			opacity: 0.65;
+		}
+	}
+
+	:root {
+		--contact-background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent 55%),
+			var(--gray-999);
+		--contact-border: rgba(255, 255, 255, 0.08);
+		--contact-shadow: var(--shadow-md);
+		--field-background: rgba(255, 255, 255, 0.04);
+		--field-background-focus: rgba(255, 255, 255, 0.06);
+		--field-border: rgba(255, 255, 255, 0.09);
+		--soft-card-bg: rgba(255, 255, 255, 0.04);
+		--soft-card-shadow: var(--shadow-sm);
+	}
+
+	html[data-theme='light'] {
+		--contact-background: linear-gradient(180deg,#ffffff,#fbfcff);;
+		--contact-border: #d3c7e3;
+		--contact-shadow:
+			0 25px 80px rgba(20, 24, 33, 0.12),
+			0 0 0 1px rgba(20, 24, 33, 0.04);
+		--field-background: #f8fafc;
+		--field-background-focus: #ffffff;
+		--field-border: #CBD5E1;
+		--soft-card-bg: #f3efef;
+		--soft-card-shadow:
+			0 14px 40px rgba(20, 24, 33, 0.08),
+			0 0 0 1px rgba(20, 24, 33, 0.04);
+	}
+
+	@media (min-width: 58em) {
+		.contact-shell {
+			grid-template-columns: 0.85fr 1fr;
+			gap: 4rem;
+		}
+
+		.contact-info {
+			position: sticky;
+			top: 3rem;
+		}
+
+		.info-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.contact-form {
+			padding: 2.4rem;
+		}
+
+		.full,
+		.submit-btn {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 72em) {
+		.contact-form {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 50em) {
+		.contact-page {
+			padding-block: 2rem 5rem;
+		}
+
+		.contact-form {
+			border-radius: 1.5rem;
+		}
+	}
+</style>

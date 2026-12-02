@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+
+const title = 'Automation & AI';
+
+const subtitle =
+	'Practical automation that connects your tools and takes repetitive work off your team’s plate.';
+
+const problems = [
+	'The same admin tasks keep coming back every week.',
+	'Information has to be copied between tools because they do not share data.',
+	'You are interested in AI but need a specific, useful place to start.',
+];
+
+const process = [
+	{
+		step: '01',
+		title: 'Map the work',
+		time: '1-2 days',
+		text: 'We look at the current process and identify which steps are worth automating.',
+		points: ['Map the process', 'Review current tools', 'Find handoff issues', 'Agree on priorities'],
+	},
+	{
+		step: '02',
+		title: 'Plan the workflow',
+		time: '3-6 days',
+		text: 'I map the triggers, actions, data, and failure cases before connecting the tools.',
+		points: ['Set triggers and actions', 'Plan data flow', 'Define any AI task', 'Plan error handling'],
+	},
+	{
+		step: '03',
+		title: 'Build and connect',
+		time: '2-4 weeks',
+		text: 'I build the workflow with the right mix of automation tools, APIs, and AI services.',
+		points: ['Make or n8n workflows', 'API connections', 'AI services where useful', 'CRM or email integration'],
+	},
+	{
+		step: '04',
+		title: 'Test and hand over',
+		time: '3-5 days',
+		text: 'We test real cases, review failures, and make sure you know how to monitor the workflow.',
+		points: ['Test real scenarios', 'Document the setup', 'Walk through monitoring', 'Make final adjustments'],
+	},
+];
+
+const offers = [
+	{
+		name: 'Single workflow',
+		price: 8000,
+		description: 'A focused first step for one repetitive process.',
+		features: ['One automation flow', 'Up to three connected tools', 'Scenario testing', 'Setup notes'],
+	},
+	{
+		name: 'Connected workflows',
+		price: 25000,
+		description: 'For a process that spans several tools or needs a defined AI task.',
+		features: ['Multiple workflow steps', 'AI integration where suitable', 'CRM or email connection', 'Error handling'],
+		popular: true,
+	},
+	{
+		name: 'Automation system',
+		price: 33000,
+		description: 'A broader setup that connects several processes and services.',
+		features: ['Multi-step workflows', 'API integrations', 'Reporting or dashboard', 'Handover and support'],
+	},
+];
+---
+
+<BaseLayout title={`${title} Services | Ismael NJATONIRINA`} description={subtitle}>
+	<ServiceDetail
+		title={title}
+		kicker="Automation & AI"
+		subtitle={subtitle}
+		heroText="Start with the task that wastes the most time, then connect the steps around it."
+		problems={problems}
+		process={process}
+		offers={offers}
+	/>
+</BaseLayout>

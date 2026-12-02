@@ -1,0 +1,821 @@
+---
+import { getCollection } from 'astro:content';
+
+// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Component Imports
+import CallToAction from '../../components/CallToAction.astro';
+import Grid from '../../components/Grid.astro';
+import Hero from '../../components/Hero.astro';
+import Icon from '../../components/Icon.astro';
+import Pill from '../../components/Pill.astro';
+import PortfolioPreview from '../../components/PortfolioPreview.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Page section components
+import ContactCTA from '../../components/ContactCTA.astro';
+import Skills from '../../components/Skills.astro';
+
+// Content Fetching: List four most recent work projects
+const projects = (await getCollection('work'))
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+	.slice(0, 4);
+---
+
+<BaseLayout>
+	<div class="stack gap-20 lg:gap-48">
+		<div class="wrapper stack gap-8 lg:gap-20">
+			<header class="hero">
+				{/* Encapsulation du Hero pour animer le texte élégamment */}
+				<div class="luxury-hero-text">
+					<Hero
+						title="Bonjour, je m'appelle Ismael NJATONIRINA."
+						tagline="Je suis un Developpeur Full Stack, Ingénieur Cloud | DevOps & IT, passioné par l'élaboration de solutions digitales. Ouvert pour tout type de projets, restons en contact."
+						align="start"
+					>
+						<div class="roles">
+							<div class="luxury-pill"><Pill><Icon icon="code" size="1.33em" /> Designer/Developpeur</Pill></div>
+							<div class="luxury-pill"><Pill><Icon icon="pencil-line" size="1.33em" /> IT Officer</Pill></div>
+							<div class="luxury-pill"><Pill><Icon icon="strategy" size="1.33em" /> Project & Team coordinator</Pill></div>
+						</div>
+					</Hero>
+				</div>
+
+				{/* Conteneur d'image pour un effet de révélation (Reveal) haut de gamme */}
+				<div class="luxury-img-wrapper">
+					<img
+						class="luxury-hero-img"
+						alt="isma smiling in a red plaid shirt and tortoise shell glasses"
+						width="720"
+						height="860"
+						src="/assets/portrait.png"
+					/>
+				</div>
+			</header>
+
+			{/* Les compétences apparaissent en fondu au scroll */}
+			<div class="reveal-on-scroll">
+				<Skills />
+			</div>
+		</div>
+
+		<main class="wrapper stack gap-20 lg:gap-48">
+
+			<section class="tech-section wrapper">
+					<div class="reveal-on-scroll tech-header">
+						<p class="tech-eyebrow">Core Stacks</p>
+						<h3>Mes Skills techniques</h3>
+						<p> Un écosystème technique complet pour developper des projets digitaux ambitieux.</p>
+					</div>
+
+					<div class="reveal-on-scroll tech-grid">
+						{
+							[
+								{
+									icon: '⚙',
+									title: 'Automatisation & IA',
+									skills: ['Make.com', 'n8n', 'Python', 'ChatGPT & AI', 'Email automation', 'Process automation', 'Chatbot'],
+								},
+								{
+									icon: '🌐',
+									title: ' Developpement Front-end',
+									skills: ['ReactJS', 'Next.js', 'AngularJS', 'Vue.js', 'HTML5 & CSS3', 'Tailwind CSS','Framer Motion', 'UI/UX Design'],
+								},
+								{
+									icon: '</>',
+									title: 'Developpement Backend',
+									skills: ['Node.js', 'PHP', 'Symfony', 'Python', 'API REST','Supabase', 'MySQL/MariaDB, MongoDB/ Postgre', 'GraphQL'],
+								},
+								{
+									icon: '▯',
+									title: ' Developpement d"apps mobiles',
+									skills: ['Flutter', 'React Native', 'Firebase', 'Android Studio'],
+								},
+								{
+									icon: '🔍',
+									title: 'Maintenance & Support',
+									skills: ['Debugging', 'Security updates', 'Optimization', 'Monitoring', 'Backups', 'Technical support', 'Cybersecurity', 'Ethical Hacking', 'Digital Forensics', 'Incident Response','IS Management'],
+								},
+								
+								{
+									icon: '>_',
+									title: 'Logiciels desktop',
+									skills: ['C#', '.NET', 'Docker', 'AWS', 'SEO', 'Agile Methods', 'Unity'],
+								},
+								{
+									icon: '>_',
+									title: 'Outils & Methodologies',
+									skills: ['WordPress', 'Git & GitHub', 'Docker','Vercel','Netlify', 'FileZilla', 'SEO', 'Agile/Scrum Methods', 'Figma', 'Adobe Creative Suite'],
+								},
+								{
+									icon: '>_',
+									title: 'Architecture Cloud',
+									skills: ['Google Cloud Plateform', 'Amazon Web Services', ' Microsoft Azure'],
+								},
+							].map((category) => (
+								<article class="tech-card">
+									<div class="tech-title">
+										<span>{category.icon}</span>
+										<h4>{category.title}</h4>
+									</div>
+
+									<div class="tech-pills">
+										{category.skills.map((skill: string) => <span>{skill}</span>)}
+									</div>
+								</article>
+							))
+						}
+					</div>
+			</section>
+
+			<section class="section with-background with-cta">
+				<div class="reveal-on-scroll section-header stack gap-2 lg:gap-4">
+					<h3>Projets effectués</h3>
+					<p>Découvrez ci-dessous un aperçu de quelques-uns de mes projets phares réalisés pour mes clients au cours des dernières années.</p>
+				</div>
+
+				<div class="reveal-on-scroll gallery">
+					<Grid variant="offset">
+						{
+							projects.map((project) => (
+								<li class="luxury-project-item">
+									<PortfolioPreview project={project} />
+								</li>
+							))
+						}
+					</Grid>
+				</div>
+
+				<div class="reveal-on-scroll cta">
+					<CallToAction href="/work/">
+						Voir tous
+						<Icon icon="arrow-right" size="1.2em" />
+					</CallToAction>
+				</div>
+			</section>
+
+			<section class="mentions-section with-background bg-variant">
+				<div class="reveal-on-scroll mentions-header">
+					<p class="mentions-eyebrow">Reviews</p>
+
+					<h3>
+						+25 clients satisfaits.<br />
+						103 projets.<br />
+						0 compromis.
+					</h3>
+
+					<p class="mentions-note">
+						★  Feedback venant de mes collaborateurs, clients and partenaires de projets.
+					</p>
+				</div>
+
+				<div class="reveal-on-scroll mentions-slider" aria-label="Client reviews">
+					<div class="mentions-track">
+						{
+							[
+								{
+									name: 'Titi Chaia',
+									source: 'CTsena Mada',
+									text: 'I am always satisfied with the hard work for my business from visual designs to product development. Attentive to all my needs and delivery still in time. I highly recommend.',
+								},
+								{
+									name: 'Franca15',
+									source: 'ComeUp',
+									text: 'This is the second time I have worked with him and I am always very satisfied. Great work and fast delivery.',
+								},
+								{
+									name: 'BlueWindow',
+									source: 'Direct Project',
+									text: 'Very satisfied with the work. Clean execution, good communication and professional result.',
+								},
+								{
+									name: 'La_Com_Ethique',
+									source: 'ComeUp',
+									text: 'Excellent communication, clean technical work and great respect for the brief.',
+								},
+								{
+									name: 'Project Partner',
+									source: 'Collaboration',
+									text: 'Creative, reliable and able to coordinate both design and development with clarity.',
+								},
+							].map((review) => (
+								<article class="review-card">
+									<div class="review-top">
+										<div>
+											<h4>{review.name}</h4>
+											<span>{review.source}</span>
+										</div>
+
+										<div class="stars" aria-label="5 stars">★★★★★</div>
+									</div>
+
+									<p>
+										<span>“</span>
+										{review.text}
+									</p>
+								</article>
+							))
+						}
+					</div>
+
+					<div class="mentions-progress">
+						<span></span>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+{/* --- SCRIPTS MOTION EFFECT --- */}
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	import Lenis from '@studio-freight/lenis';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	const lenis = new Lenis({
+		duration: 1.4,
+		easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+		wheelMultiplier: 1,
+	});
+
+	lenis.on('scroll', ScrollTrigger.update);
+
+	gsap.ticker.add((time) => {
+		lenis.raf(time * 1000);
+	});
+
+	gsap.ticker.lagSmoothing(0);
+
+	const tl = gsap.timeline();
+
+	tl.from(
+		'.luxury-img-wrapper',
+		{
+			opacity: 0,
+			scale: 1.08,
+			duration: 1.8,
+			ease: 'power4.out',
+		},
+		0.2
+	);
+
+	tl.from(
+		'.luxury-hero-text h1, .luxury-hero-text p',
+		{
+			y: 40,
+			opacity: 0,
+			duration: 1.5,
+			stagger: 0.15,
+			ease: 'power3.out',
+		},
+		0.4
+	);
+
+	tl.from(
+		'.luxury-pill',
+		{
+			y: 20,
+			opacity: 0,
+			duration: 1,
+			stagger: 0.1,
+			ease: 'power2.out',
+		},
+		1
+	);
+
+	const scrollElements = document.querySelectorAll('.reveal-on-scroll');
+
+	scrollElements.forEach((element) => {
+		gsap.fromTo(
+			element,
+			{
+				y: 40,
+				opacity: 0,
+			},
+			{
+				y: 0,
+				opacity: 1,
+				duration: 1.2,
+				ease: 'power3.out',
+				scrollTrigger: {
+					trigger: element,
+					start: 'top 88%',
+					toggleActions: 'play none none none',
+					once: true,
+				},
+				onComplete: () => {
+					gsap.set(element, { clearProps: 'all' });
+				},
+			}
+		);
+	});
+
+	window.addEventListener('load', () => {
+		ScrollTrigger.refresh();
+	});
+</script>
+
+<style>
+	/* --- NOUVEAUX STYLES POUR L'EFFET DE LUXE --- */
+
+	/* Empêcher les flashs blancs pendant le chargement de GSAP */
+	.luxury-hero-text h1,
+	.luxury-hero-text p,
+	.luxury-pill,
+	.luxury-img-wrapper,
+	.reveal-on-scroll {
+		opacity: 1; /* Géré par GSAP au démarrage */
+	}
+
+	/* Effet de zoom élégant sur les cartes projet au survol */
+	.luxury-project-item {
+		transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+		will-change: transform;
+	}
+
+	.luxury-project-item:hover {
+		transform: translateY(-8px) scale(1.01);
+		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+	}
+
+	/* Transition soyeuse sur les mentions */
+	.luxury-mention {
+		transition: background-color 0.8s ease, border-color 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.luxury-mention:hover {
+		border-color: var(--gray-600);
+		background: var(--gray-999);
+		transform: scale(1.03);
+	}
+
+	/* Encapsulation image pour éviter les débordements de scale */
+	.luxury-img-wrapper {
+		overflow: hidden;
+		border-radius: 1.5rem;
+		will-change: transform;
+	}
+
+	@media (min-width: 50em) {
+		.luxury-img-wrapper {
+			border-radius: 4.5rem;
+		}
+	}
+
+	/* --- STYLE D'ORIGINE PRÉSERVÉ --- */
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.roles {
+		display: none;
+	}
+
+	.hero img {
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+		object-position: top;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	@media (min-width: 50em) {
+		.hero {
+			display: grid;
+			grid-template-columns: 6fr 4fr;
+			padding-inline: 2.5rem;
+			gap: 3.75rem;
+		}
+
+		.roles {
+			margin-top: 0.5rem;
+			display: flex;
+			gap: 0.5rem;
+		}
+
+		.hero img {
+			aspect-ratio: 3 / 4;
+			border-radius: 4.5rem;
+			object-fit: cover;
+		}
+	}
+
+	/* ====================================================== */
+
+	.section {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.with-background {
+		position: relative;
+	}
+
+	.with-background::before {
+		--hero-bg: var(--bg-image-subtle-2);
+
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		left: 50%;
+		width: 100vw;
+		aspect-ratio: calc(2.25 / var(--bg-scale));
+		top: 0;
+		transform: translateY(-75%) translateX(-50%);
+		background:
+			url('/assets/backgrounds/noise.png') top center/220px repeat,
+			var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
+			var(--gray-999);
+		background-blend-mode: overlay, normal, normal, normal;
+		mix-blend-mode: var(--bg-blend-mode);
+		z-index: -1;
+	}
+
+	.with-background.bg-variant::before {
+		--hero-bg: var(--bg-image-subtle-1);
+	}
+
+	.section-header {
+		justify-self: center;
+		text-align: center;
+		max-width: 50ch;
+		font-size: var(--text-md);
+		color: var(--gray-300);
+	}
+
+	.section-header h3 {
+		font-size: var(--text-2xl);
+	}
+
+	@media (min-width: 50em) {
+		.section {
+			grid-template-columns: repeat(4, 1fr);
+			grid-template-areas: 'header header header header' 'gallery gallery gallery gallery';
+			gap: 5rem;
+		}
+
+		.section.with-cta {
+			grid-template-areas: 'header header header cta' 'gallery gallery gallery gallery';
+		}
+
+		.section-header {
+			grid-area: header;
+			font-size: var(--text-lg);
+		}
+
+		.section-header h3 {
+			font-size: var(--text-4xl);
+		}
+
+		.with-cta .section-header {
+			justify-self: flex-start;
+			text-align: left;
+		}
+
+		.gallery {
+			grid-area: gallery;
+		}
+
+		.cta {
+			grid-area: cta;
+		}
+	}
+
+	/* ====================================================== */
+	.tech-section {
+	padding-block: 6rem;
+}
+
+.tech-header {
+	text-align: center;
+	max-width: 52rem;
+	margin: 0 auto 4rem;
+}
+
+.tech-eyebrow {
+	color: var(--accent-regular);
+	font-size: var(--text-sm);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	margin-bottom: 0.75rem;
+}
+
+.tech-header h3 {
+	font-size: clamp(3rem, 7vw, 5rem);
+	line-height: 1;
+	letter-spacing: -0.06em;
+	margin-bottom: 1rem;
+}
+
+.tech-header p {
+	color: var(--gray-300);
+	font-size: var(--text-lg);
+	line-height: 1.6;
+}
+
+.tech-grid {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.tech-card {
+	position: relative;
+	overflow: hidden;
+	min-height: 13rem;
+	padding: 2rem;
+	border-radius: 1.5rem;
+	border: 1px solid var(--gray-800);
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-sm);
+	transition:
+		transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.8s ease,
+		box-shadow 0.8s ease;
+}
+
+.tech-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at top left, var(--accent-subtle-overlay), transparent 45%);
+	opacity: 0;
+	transition: opacity 0.6s ease;
+}
+
+.tech-card:hover {
+	transform: translateY(-8px);
+	border-color: var(--accent-regular);
+	box-shadow: var(--shadow-md);
+}
+
+.tech-card:hover::before {
+	opacity: 1;
+}
+
+.tech-title {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1.75rem;
+}
+
+.tech-title span {
+	color: var(--accent-regular);
+	font-size: 1.7rem;
+	font-weight: 900;
+}
+
+.tech-title h4 {
+	font-size: var(--text-xl);
+	color: var(--gray-0);
+}
+
+.tech-pills {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7rem;
+}
+
+.tech-pills span {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 999rem;
+	padding: 0.45rem 0.8rem;
+	background: rgba(45, 19, 210, 0.08);
+	color: var(--blue-100);
+	font-size: var(--text-sm);
+	font-weight: 800;
+	transition:
+		transform 0.3s ease,
+		background-color 0.3s ease;
+}
+
+.tech-pills span:hover {
+	transform: translateY(-3px);
+	background: rgba(255, 184, 0, 0.2);
+}
+
+@media (min-width: 50em) {
+	.tech-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 70em) {
+	.tech-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+	.mentions-section {
+	position: relative;
+	overflow: hidden;
+	padding-block: 6rem;
+}
+
+.mentions-header {
+	max-width: 58rem;
+	margin-inline: auto;
+	text-align: center;
+	margin-bottom: 4rem;
+	padding-inline: 1.5rem;
+}
+
+.mentions-eyebrow {
+	color: var(--accent-regular);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	font-size: var(--text-sm);
+	margin-bottom: 1rem;
+}
+
+.mentions-header h3 {
+	font-size: clamp(3rem, 7vw, 5.8rem);
+	line-height: 1.05;
+	letter-spacing: -0.06em;
+	color: var(--gray-0);
+	margin-bottom: 1.5rem;
+}
+
+.mentions-note {
+	color: var(--gray-400);
+	font-size: var(--text-sm);
+}
+
+.mentions-slider {
+	width: 100%;
+	overflow: hidden;
+}
+
+.mentions-track {
+	display: flex;
+	gap: 1.5rem;
+	width: max-content;
+	padding-inline: 5vw;
+	animation: review-marquee 28s linear infinite;
+}
+
+.mentions-slider:hover .mentions-track {
+	animation-play-state: paused;
+}
+
+.review-card {
+	width: min(28rem, 82vw);
+	min-height: 13rem;
+	flex: 0 0 auto;
+	padding: 1.75rem;
+	border-radius: 1.75rem;
+	border: 1px solid var(--gray-800);
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-sm);
+	transition:
+		transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.6s ease,
+		box-shadow 0.6s ease;
+}
+
+.review-card:hover {
+	transform: translateY(-10px) scale(1.02);
+	border-color: var(--accent-regular);
+	box-shadow: var(--shadow-md);
+}
+
+.review-top {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.review-top h4 {
+	font-size: var(--text-lg);
+	color: var(--gray-0);
+	margin-bottom: 0.25rem;
+}
+
+.review-top span {
+	display: block;
+	color: var(--accent-regular);
+	font-size: var(--text-sm);
+	font-weight: 800;
+	text-transform: uppercase;
+}
+
+.stars {
+	color: #ffc83d;
+	letter-spacing: 0.08em;
+	white-space: nowrap;
+}
+
+.review-card p {
+	color: var(--gray-300);
+	line-height: 1.7;
+}
+
+.review-card p span {
+	color: var(--accent-regular);
+	font-size: var(--text-2xl);
+	font-weight: 900;
+	margin-right: 0.25rem;
+}
+
+.mentions-progress {
+	width: min(92rem, calc(100% - 3rem));
+	height: 0.9rem;
+	margin: 2.25rem auto 0;
+	border-radius: 999rem;
+	background: var(--gray-999);
+	overflow: hidden;
+	border: 1px solid var(--gray-800);
+}
+
+.mentions-progress span {
+	display: block;
+	height: 100%;
+	width: 35%;
+	border-radius: inherit;
+	background: linear-gradient(
+		90deg,
+		var(--accent-regular),
+		#00d5ff,
+		var(--accent-regular)
+	);
+	animation: progress-slide 5s ease-in-out infinite alternate;
+}
+
+@keyframes review-marquee {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes progress-slide {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(185%);
+	}
+}
+
+@media (max-width: 50em) {
+	.mentions-section {
+		padding-block: 4rem;
+	}
+
+	.mentions-header {
+		margin-bottom: 2.5rem;
+	}
+
+	.mentions-track {
+		animation-duration: 22s;
+	}
+
+	.review-card {
+		min-height: 15rem;
+	}
+}
+
+	.mention-card {
+		display: flex;
+		height: 7rem;
+		justify-content: center;
+		align-items: center;
+		text-align: center;
+		border: 1px solid var(--gray-800);
+		border-radius: 1.5rem;
+		color: var(--gray-300);
+		background: var(--gradient-subtle);
+		box-shadow: var(--shadow-sm);
+	}
+
+	@media (min-width: 50em) {
+		.mention-card {
+			border-radius: 1.5rem;
+			height: 9.5rem;
+		}
+	}
+</style>

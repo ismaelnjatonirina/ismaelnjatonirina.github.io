@@ -1,0 +1,146 @@
+---
+title: Wii-Sell
+publishDate: 2024-11-15
+img: /assets/wiisell-cover.jpg
+img_alt: Wii-Sell Cross Platform Marketplace Application
+description: |
+  Cross-platform marketplace application inspired by Vinted, allowing users to buy, sell and discover second-hand products through a modern mobile experience.
+tags:
+  - Flutter
+  - Firebase
+  - Mobile App
+  - Marketplace
+  - UX/UI
+---
+
+# About the project
+
+## A modern marketplace for second-hand products
+
+Wii-Sell is a cross-platform mobile marketplace designed to simplify the buying and selling of second-hand items. Inspired by platforms such as Vinted, the application allows users to list products, communicate securely and complete transactions within a seamless mobile experience.
+
+The objective was to create a scalable and intuitive marketplace that encourages trust between buyers and sellers while maintaining excellent performance on both Android and iOS devices.
+
+---
+
+# The challenge
+
+The second-hand market continues to grow rapidly, but many existing solutions suffer from:
+
+- Complex listing processes
+- Poor mobile user experience
+- Slow performance
+- Limited trust mechanisms
+- Lack of real-time communication
+
+The challenge was therefore to build a platform that feels simple, fast and trustworthy from the first interaction.
+
+---
+
+# The solution
+
+Wii-Sell was developed as a complete mobile marketplace ecosystem including:
+
+### Product Listings
+
+Users can upload products with:
+
+- Multiple photos
+- Detailed descriptions
+- Categories
+- Pricing information
+- Product conditions
+
+### Real-Time Messaging
+
+Integrated chat allows buyers and sellers to communicate directly inside the application.
+
+### User Profiles
+
+Each user has a dedicated profile displaying:
+
+- Published items
+- Ratings
+- Transaction history
+- Profile information
+
+### Smart Search & Filtering
+
+Advanced filtering helps users quickly find products based on:
+
+- Category
+- Location
+- Price range
+- Product condition
+
+### Notifications
+
+Push notifications keep users informed about:
+
+- New messages
+- Product interest
+- Sales activity
+- Platform updates
+
+---
+
+# Technologies Used
+
+- Flutter
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Firebase Cloud Messaging
+- Provider State Management
+
+---
+
+# My Contributions
+
+As Lead Developer and Product Designer, I was responsible for:
+
+- UX/UI design
+- Mobile application architecture
+- Firebase backend integration
+- Authentication system
+- Real-time messaging implementation
+- Database structure design
+- Testing and deployment preparation
+
+---
+
+# Results
+
+The final product delivered:
+
+- Fast cross-platform performance
+- Responsive and modern user experience
+- Real-time communication
+- Scalable cloud infrastructure
+- Secure authentication workflow
+
+Wii-Sell demonstrates the ability to design and build complete mobile products from concept to production while maintaining a strong focus on usability and performance.
+
+---
+
+# Key Features
+
+✓ Buy and sell products
+
+✓ Real-time messaging
+
+✓ User profiles
+
+✓ Product favorites
+
+✓ Push notifications
+
+✓ Advanced search filters
+
+✓ Cross-platform (Android & iOS)
+
+✓ Cloud-based infrastructure
+
+---
+
+> A marketplace is only successful when users trust it. Wii-Sell was designed with simplicity, transparency and performance at its core.

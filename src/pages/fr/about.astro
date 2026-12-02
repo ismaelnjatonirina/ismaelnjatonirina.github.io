@@ -1,0 +1,844 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import Icon from '../../components/Icon.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const education = [
+	{
+		degree: 'Master en cybersécurité des entreprises et investigation numérique',
+		school: 'University of Technology, Mauritius',
+		year: '2024 — 2026',
+	},
+	{
+		degree: 'Master 1 en informatique de gestion, génie logiciel et intelligence artificielle',
+		school: 'Institut Supérieur Polytechnique de Madagascar',
+		year: '2022 — 2023',
+	},
+	{
+		degree: 'Licence en informatique de gestion, génie logiciel et intelligence artificielle',
+		school: 'Institut Supérieur Polytechnique de Madagascar',
+		year: '2019 — 2022',
+	},
+];
+
+const skills = [
+	'Développement créatif',
+	'Conception UI/UX',
+	'Développement frontend',
+	'Applications mobiles',
+	'Automatisation & IA',
+	'Coordination de projet',
+	'Firebase',
+	'Flutter',
+	'Astro',
+	'React',
+];
+---
+
+<BaseLayout
+	title={`À propos | Ismael NJATONIRINA`}
+	description={t('about.metaDescription')}
+>
+	<div class="stack gap-20">
+		<main class="about-page wrapper">
+			<section class="about-hero">
+				<div class="about-copy reveal-about">
+					<div class="about-badge">
+						<span></span>
+						{t('about.badge')}
+					</div>
+
+					<h1>{t('about.heroTitle')}</h1>
+
+					<p>
+						{t('about.heroText')}
+					</p>
+
+					<div class="about-actions">
+						<CallToAction href="/fr/service/">
+							{t('about.viewServices')}
+							<Icon icon="arrow-right" size="1.2em" />
+						</CallToAction>
+
+						<a href="/fr/contact/" class="secondary-link">{t('about.contactMe')}</a>
+					</div>
+				</div>
+
+				<div class="about-image reveal-about">
+					<img
+						width="1553"
+						height="968"
+						src="/assets/at-work.png"
+						alt="Ismael en train de travailler sur un projet numérique"
+					/>
+				</div>
+			</section>
+
+			<section class="about-section reveal-about">
+				<div class="section-label">
+					<span>01</span>
+					<h2>{t('about.backgroundTitle')}</h2>
+				</div>
+
+				<div class="content-card">
+					<p>
+						{t('about.backgroundText1')}
+					</p>
+
+					<p>
+						{t('about.backgroundText2')}
+					</p>
+
+					<p>
+						{t('about.backgroundText3')}
+					</p>
+				</div>
+			</section>
+
+			<section class="about-section reveal-about">
+				<div class="section-label">
+					<span>02</span>
+					<h2>{t('about.educationTitle')}</h2>
+				</div>
+
+				<div class="education-list">
+					{
+						education.map((item: { degree: string; school: string; year: string }) => (
+							<article class="education-card">
+								<div>
+									<h3>{item.degree}</h3>
+									<p>{item.school}</p>
+								</div>
+
+								<span>{item.year}</span>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="about-section reveal-about">
+				<div class="section-label">
+					<span>03</span>
+					<h2>{t('about.skillsTitle')}</h2>
+				</div>
+
+				<div class="skills-card">
+					<p>
+						{t('about.skillsText')}
+					</p>
+
+					<div class="skill-pills">
+						{skills.map((skill: string) => <span>{skill}</span>)}
+					</div>
+				</div>
+			</section>
+			<section class="about-section availability-section reveal-about">
+				<div class="section-label">
+					<span>04</span>
+					<h2>{t('about.availabilityTitle')}</h2>
+				</div>
+
+				<div class="availability-card">
+					<div class="availability-copy">
+						<div class="status-pill">
+							<span></span>
+							{t('about.available')}
+						</div>
+
+						<h3>{t('about.basedTitle')}</h3>
+
+						<p>{t('about.basedText')}</p>
+
+						<div class="availability-tags">
+							<span>{t('about.onsite')}</span>
+							<span>{t('about.remote')}</span>
+							<span>{t('about.hybrid')}</span>
+						</div>
+					</div>
+
+					<div class="location-card">
+						<div class="map-frame">
+							<img
+								src="/assets/mauritius-world-map.png"
+								alt="World map showing Mauritius in the Indian Ocean"
+								class="location-map"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+
+						<div class="location-info">
+							<div class="location-info-item">
+								<span class="location-icon">⌖</span>
+								<div>
+									<p>{t('about.currentBase')}</p>
+									<h3>{t('about.location')}</h3>
+								</div>
+							</div>
+
+							<div class="location-info-item">
+								<span class="location-icon">◷</span>
+								<div>
+									<p>GMT+4</p>
+									<h3>{t('about.timezone')}</h3>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	gsap.from('.about-hero .reveal-about', {
+		y: 45,
+		opacity: 0,
+		duration: 1.1,
+		stagger: 0.15,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.about-section', {
+		y: 50,
+		opacity: 0,
+		duration: 1,
+		stagger: 0.15,
+		ease: 'power3.out',
+		scrollTrigger: {
+			trigger: '.about-section',
+			start: 'top 78%',
+			once: true,
+		},
+	});
+
+	gsap.to('.about-image img', {
+		y: -10,
+		duration: 2.5,
+		repeat: -1,
+		yoyo: true,
+		ease: 'sine.inOut',
+	});
+</script>
+
+<style>
+	.about-page {
+		display: grid;
+		gap: 6rem;
+	}
+
+	.about-hero {
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+		padding-top: 2rem;
+	}
+
+	.about-copy {
+		max-width: 46rem;
+	}
+
+	.about-badge {
+		width: fit-content;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		margin-bottom: 2rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		color: var(--gray-100);
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+	}
+
+	.about-badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 6.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.06em;
+		margin-bottom: 1.5rem;
+	}
+
+	.about-copy > p {
+		color: var(--gray-300);
+		font-size: clamp(1.1rem, 2vw, 1.35rem);
+		line-height: 1.6;
+		max-width: 42rem;
+	}
+
+	.about-actions {
+		margin-top: 2rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		align-items: center;
+	}
+
+	.secondary-link {
+		color: var(--gray-200);
+		text-decoration: none;
+		padding: 0.9rem 1rem;
+	}
+
+	.secondary-link:hover {
+		color: var(--accent-regular);
+	}
+
+	.about-image {
+		overflow: hidden;
+		border-radius: 2rem;
+		border: 1px solid var(--gray-800);
+		box-shadow: var(--shadow-md);
+		background: var(--gradient-subtle);
+	}
+
+	.about-image img {
+		width: 100%;
+		height: 100%;
+		min-height: 22rem;
+		object-fit: cover;
+		display: block;
+		transform: scale(1.03);
+	}
+
+	.about-section {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.section-label {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.section-label span {
+		width: 3rem;
+		height: 3rem;
+		display: grid;
+		place-items: center;
+		border-radius: 1rem;
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		font-weight: 900;
+	}
+
+	.section-label h2 {
+		font-size: clamp(2rem, 5vw, 3.5rem);
+		letter-spacing: -0.04em;
+	}
+
+	.content-card,
+	.skills-card,
+	.education-card {
+		border: 1px solid var(--gray-800);
+		border-radius: 1.5rem;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.content-card,
+	.skills-card {
+		padding: 2rem;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.content-card p,
+	.skills-card p,
+	.education-card p {
+		color: var(--gray-300);
+		line-height: 1.7;
+	}
+
+	.education-list {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.education-card {
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		justify-content: space-between;
+		transition:
+			transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+			border-color 0.6s ease,
+			box-shadow 0.6s ease;
+	}
+
+	.education-card:hover {
+		transform: translateY(-6px);
+		border-color: var(--accent-regular);
+		box-shadow: var(--shadow-md);
+	}
+
+	.education-card h3 {
+		font-size: var(--text-xl);
+		margin-bottom: 0.5rem;
+	}
+
+	.education-card > span {
+		color: var(--accent-regular);
+		font-weight: 800;
+	}
+
+	.skill-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+
+	.skill-pills span {
+		padding: 0.55rem 0.9rem;
+		border-radius: 999rem;
+		background: rgba(255, 255, 255, 0.08);
+		color: var(--gray-100);
+		font-weight: 700;
+		font-size: var(--text-sm);
+		transition:
+			transform 0.3s ease,
+			background-color 0.3s ease;
+	}
+
+	.skill-pills span:hover {
+		transform: translateY(-3px);
+		background: rgba(255, 255, 255, 0.15);
+	}
+
+	@media (min-width: 50em) {
+	.about-hero {
+		grid-template-columns: 1fr 0.85fr;
+		padding-top: 4rem;
+	}
+
+	.about-section {
+		display: grid;
+		gap: 1.5rem;
+		align-items: start;
+	}
+
+	.section-label {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		min-width: 0;
+	}
+	.section-label h2 {
+		font-size: clamp(1.8rem, 4vw, 3rem);
+		line-height: 1;
+		letter-spacing: -0.05em;
+		white-space: nowrap;
+	}
+	.section-label span {
+		width: 2.4rem;
+		height: 2.4rem;
+		flex: 0 0 2.4rem;
+		font-size: 0.8rem;
+	}
+	.education-card {
+		flex-direction: row;
+		align-items: center;
+	}
+}
+	.content-card,
+	.skills-card,
+	.education-list,
+	.availability-card {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.content-card,
+	.skills-card {
+		padding: 1.75rem;
+	}
+	.availability-card {
+	display: grid;
+	gap: 1.5rem;
+	padding: 2rem;
+	border: 1px solid var(--gray-800);
+	border-radius: 2rem;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-sm);
+}
+
+.availability-copy h3 {
+	font-size: var(--text-2xl);
+	margin: 1.25rem 0 1rem;
+}
+
+.availability-copy p {
+	color: var(--gray-300);
+	line-height: 1.7;
+}
+
+.status-pill {
+	width: fit-content;
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.55rem 0.85rem;
+	border-radius: 999rem;
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--gray-100);
+	font-weight: 700;
+}
+
+.status-pill span {
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	background: var(--accent-regular);
+	box-shadow: 0 0 18px var(--accent-regular);
+}
+
+.availability-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+
+.availability-tags span {
+	padding: 0.55rem 0.85rem;
+	border-radius: 999rem;
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--gray-100);
+	font-weight: 700;
+	font-size: var(--text-sm);
+}
+.location-card {
+	position: relative;
+	min-height: 28rem;
+	overflow: hidden;
+	border-radius: 2rem;
+	border: 1px solid var(--gray-800);
+	background:
+		radial-gradient(circle at 50% 25%, rgba(160, 95, 255, 0.14), transparent 34%),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-md);
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+}
+
+.map-frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: 1.5rem;
+	border: 1px solid var(--gray-800);
+	background: rgba(255, 255, 255, 0.04);
+	display: grid;
+	place-items: center;
+	min-height: 20rem;
+}
+
+.map-frame::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at 60% 55%, rgba(160, 95, 255, 0.18), transparent 28%),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+	pointer-events: none;
+	z-index: 2;
+}
+
+.location-map {
+	width: min(100%, 34rem);
+	height: auto;
+	display: block;
+	object-fit: contain;
+	filter:
+		drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35))
+		saturate(0.95);
+	animation: map-float 3s ease-in-out infinite;
+}
+
+.location-info {
+	display: grid;
+	gap: 1rem;
+	padding: 1rem;
+	border-radius: 1.5rem;
+	border: 1px solid var(--gray-800);
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+}
+
+.location-info-item {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.location-icon {
+	width: 2.6rem;
+	height: 2.6rem;
+	display: grid;
+	place-items: center;
+	border-radius: 999rem;
+	border: 1px solid var(--accent-regular);
+	color: var(--accent-regular);
+	background: var(--accent-subtle-overlay);
+	font-size: 1.25rem;
+	box-shadow: 0 0 24px rgba(160, 95, 255, 0.22);
+}
+
+.location-info p {
+	color: var(--gray-400);
+	font-size: var(--text-sm);
+	margin-bottom: 0.2rem;
+}
+
+.location-info h3 {
+	color: var(--gray-0);
+	font-size: var(--text-lg);
+	line-height: 1.2;
+}
+
+@keyframes map-float {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+
+	50% {
+		transform: translateY(-10px) scale(1.015);
+	}
+}
+
+@media (min-width: 50em) {
+	.location-info {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.location-info-item + .location-info-item {
+		border-left: 1px solid var(--gray-800);
+		padding-left: 1rem;
+	}
+}
+/*	.location-card {
+	position: relative;
+	min-height: 24rem;
+	overflow: hidden;
+	border-radius: 2rem;
+	border: 1px solid var(--gray-800);
+	background:
+		radial-gradient(circle at 50% 30%, rgba(160, 95, 255, 0.12), transparent 30%),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-md);
+	display: grid;
+	place-items: center;
+}
+
+
+/*	.globe {
+	position: relative;
+	width: 16rem;
+	height: 16rem;
+	margin-bottom: 3rem;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 35% 25%, rgba(255,255,255,0.32), transparent 17%),
+		linear-gradient(135deg, #143c86, #0876a5 55%, #00b7d8);
+	box-shadow:
+		inset -35px -35px 60px rgba(0, 0, 0, 0.35),
+		inset 20px 20px 40px rgba(255, 255, 255, 0.08),
+		0 0 60px rgba(0, 213, 255, 0.18);
+	overflow: hidden;
+	animation: globe-float 3s ease-in-out infinite;
+}
+
+.globe::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background:
+		linear-gradient(90deg, transparent 49%, rgba(255,255,255,0.14) 50%, transparent 51%),
+		linear-gradient(transparent 49%, rgba(255,255,255,0.12) 50%, transparent 51%);
+	background-size: 3.2rem 100%, 100% 3.2rem;
+	opacity: 0.4;
+	z-index: 2;
+}
+/*
+/* Continents stylisés : Afrique + Europe + Madagascar
+.globe::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background:
+		radial-gradient(ellipse at 54% 42%, #1f6f5b 0 12%, transparent 12.5%),
+		radial-gradient(ellipse at 49% 58%, #1f6f5b 0 18%, transparent 18.5%),
+		radial-gradient(ellipse at 63% 72%, #1f6f5b 0 5%, transparent 5.5%),
+		radial-gradient(ellipse at 66% 55%, #1f6f5b 0 4%, transparent 4.5%);
+	opacity: 0.9;
+	filter: blur(0.2px);
+	z-index: 1;
+}
+
+.globe-grid {
+	position: absolute;
+	inset: 1.2rem;
+	border-radius: 50%;
+	border: 1px solid rgba(255,255,255,0.16);
+	z-index: 3;
+}
+
+.globe-grid::before,
+.globe-grid::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1px solid rgba(255,255,255,0.1);
+}
+
+.globe-grid::before {
+	transform: scaleX(0.55);
+}
+
+.globe-grid::after {
+	transform: scaleX(0.25);
+}
+
+.globe-highlight {
+	position: absolute;
+	top: 2.2rem;
+	left: 3rem;
+	width: 4rem;
+	height: 4rem;
+	border-radius: 50%;
+	background: rgba(255,255,255,0.22);
+	filter: blur(18px);
+	z-index: 4;
+}
+
+.mauritius-pin {
+	position: absolute;
+	right: 2.7rem;
+	bottom: 3.8rem;
+	z-index: 6;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.4rem 0.6rem;
+	border-radius: 999rem;
+	background: rgba(0, 0, 0, 0.55);
+	border: 1px solid rgba(255,255,255,0.16);
+	backdrop-filter: blur(10px);
+	box-shadow: var(--shadow-sm);
+}
+
+.mauritius-pin span {
+	width: 0.65rem;
+	height: 0.65rem;
+	border-radius: 50%;
+	background: var(--accent-regular);
+	box-shadow:
+		0 0 0 7px var(--accent-subtle-overlay),
+		0 0 18px var(--accent-regular);
+	animation: pin-pulse 1.8s infinite ease-in-out;
+}
+
+.mauritius-pin strong {
+	color: var(--gray-0);
+	font-size: 0.75rem;
+} */
+
+/* Bloc texte sans fond gris 
+.location-info {
+	position: absolute;
+	left: 1.5rem;
+	right: 1.5rem;
+	bottom: 1.4rem;
+
+	transform: translateY(25px);
+	text-align: center;
+	background: transparent;
+	border: 0;
+	backdrop-filter: none;
+	padding: 0;
+}
+
+.location-info p {
+	color: var(--accent-regular);
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	font-size: var(--text-sm);
+	font-weight: 800;
+	margin-bottom: 0.3rem;
+}
+
+.location-info h3 {
+	font-size: clamp(1.8rem, 4vw, 2.6rem);
+	line-height: 1;
+	margin-bottom: 0.45rem;
+	color: var(--gray-0);
+}
+
+.location-info span {
+	color: var(--gray-300);
+	font-size: var(--text-sm);
+}
+*/
+/* @keyframes globe-float {
+	0%,
+	100% {
+		transform: translateY(0) rotate(-6deg);
+	}
+
+	50% {
+		transform: translateY(-10px) rotate(-3deg);
+	}
+}
+
+@keyframes pin-pulse {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+
+	50% {
+		transform: scale(1.22);
+	}
+} */
+
+@media (min-width: 50em) {
+	.availability-card {
+		grid-template-columns: 1fr 1fr;
+		align-items: stretch;
+	}
+}
+</style>

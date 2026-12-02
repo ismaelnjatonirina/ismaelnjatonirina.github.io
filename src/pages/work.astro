@@ -1,0 +1,224 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import PortfolioPreview from '../components/PortfolioPreview.astro';
+
+const projects = (await getCollection('work')).sort(
+	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+const projectYears = projects.map((project) => project.data.publishDate.getFullYear());
+const projectTimeline = projectYears.length
+	? `${Math.min(...projectYears)}–${Math.max(...projectYears)}`
+	: '—';
+---
+
+<BaseLayout
+	title="Selected Projects | Ismael NJATONIRINA"
+	description="Explore web, mobile, SaaS, and automation projects by Ismael NJATONIRINA, a software developer based in Mauritius."
+>
+	<div class="stack gap-20">
+		<main class="work-page wrapper">
+			<section class="work-hero">
+				<div class="work-badge">
+					<span></span>
+					Selected projects
+				</div>
+
+				<h1>Selected projects across web, mobile, and automation.</h1>
+
+				<p>
+					This portfolio includes websites, SaaS and business tools, mobile apps, and workflow
+					automation. Open a project to see what it does and the tools used to build it.
+				</p>
+			</section>
+
+			<section class="work-stats" aria-label="Portfolio at a glance">
+				<div>
+					<strong>{projects.length}</strong>
+					<span>Project case studies</span>
+				</div>
+
+				<div>
+					<strong>3</strong>
+					<span>Service areas</span>
+				</div>
+
+				<div>
+					<strong>{projectTimeline}</strong>
+					<span>Years represented</span>
+				</div>
+			</section>
+
+			<section class="work-grid" aria-label="Selected project case studies">
+				{
+					projects.map((project) => (
+						<article class="work-card">
+							<PortfolioPreview project={project} />
+						</article>
+					))
+				}
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	gsap.from('.work-hero > *', {
+		y: 35,
+		opacity: 0,
+		duration: 1,
+		stagger: 0.12,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.work-stats > div', {
+		y: 25,
+		opacity: 0,
+		duration: 0.9,
+		stagger: 0.1,
+		delay: 0.25,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.work-card', {
+		y: 45,
+		opacity: 0,
+		duration: 1,
+		stagger: 0.12,
+		ease: 'power3.out',
+		scrollTrigger: {
+			trigger: '.work-grid',
+			start: 'top 80%',
+			once: true,
+		},
+	});
+</script>
+
+<style>
+	.work-page {
+		display: grid;
+		gap: 4rem;
+	}
+
+	.work-hero {
+		max-width: 64rem;
+		padding-top: 2rem;
+	}
+
+	.work-badge {
+		width: fit-content;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		margin-bottom: 2rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+		color: var(--gray-100);
+	}
+
+	.work-badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 6.8rem);
+		line-height: 0.92;
+		letter-spacing: -0.07em;
+		margin-bottom: 1.5rem;
+		max-width: 12ch;
+	}
+
+	.work-hero p {
+		max-width: 44rem;
+		color: var(--gray-300);
+		font-size: clamp(1.1rem, 2vw, 1.35rem);
+		line-height: 1.7;
+	}
+
+	.work-stats {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.work-stats div {
+		padding: 1.5rem;
+		border-radius: 1.5rem;
+		border: 1px solid var(--gray-800);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.work-stats strong {
+		display: block;
+		font-size: var(--text-3xl);
+		line-height: 1;
+		color: var(--gray-0);
+		margin-bottom: 0.5rem;
+	}
+
+	.work-stats span {
+		color: var(--gray-300);
+	}
+
+	.work-grid {
+		display: grid;
+		gap: 2rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.work-card {
+		position: relative;
+		overflow: hidden;
+		border-radius: 2rem;
+		border: 1px solid var(--gray-800);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-sm);
+		transition:
+			transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+			border-color 0.8s ease,
+			box-shadow 0.8s ease;
+	}
+
+	.work-card:hover {
+		transform: translateY(-10px);
+		border-color: var(--accent-regular);
+		box-shadow: var(--shadow-md);
+	}
+
+	.work-card:focus-within {
+		outline: 3px solid var(--accent-regular);
+		outline-offset: 4px;
+	}
+
+	@media (min-width: 50em) {
+		.work-stats {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.work-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

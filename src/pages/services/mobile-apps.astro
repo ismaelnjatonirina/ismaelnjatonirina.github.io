@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+
+const title = 'Mobile Apps';
+
+const subtitle =
+	'Mobile apps for Android and iOS, built around a clear set of user needs and product goals.';
+
+const problems = [
+	'You have an app idea but need help narrowing down the first release.',
+	'Your users need a mobile experience that is more direct than a website.',
+	'The app needs to connect to accounts, data, or services you already use.',
+];
+
+const process = [
+	{
+		step: '01',
+		title: 'Define the first release',
+		time: '1-3 days',
+		text: 'We agree on who the app is for, what it should do, and what can wait.',
+		points: ['User needs', 'Core features', 'First-release scope', 'Technical direction'],
+	},
+	{
+		step: '02',
+		title: 'Design the app',
+		time: '4-7 days',
+		text: 'I map the main journeys and design the screens for the devices people will use.',
+		points: ['Mobile wireframes', 'Screen designs', 'Navigation', 'Reusable interface patterns'],
+	},
+	{
+		step: '03',
+		title: 'Build and connect',
+		time: '2-6 weeks',
+		text: 'I build the app and connect the services required by the agreed scope.',
+		points: ['Flutter development', 'Firebase or API integration', 'Authentication', 'Data storage'],
+	},
+	{
+		step: '04',
+		title: 'Test and deliver',
+		time: '3-7 days',
+		text: 'We test the key journeys, fix issues, and prepare the app build and handover.',
+		points: ['Device checks', 'Bug fixes', 'Build preparation', 'Handover notes'],
+	},
+];
+
+const offers = [
+	{
+		name: 'MVP app',
+		price: 25000,
+		description: 'A small first release to test an app idea with real users.',
+		features: ['Up to five screens', 'Core user journey', 'Basic Firebase setup', 'Android build'],
+	},
+	{
+		name: 'Business app',
+		price: 34000,
+		description: 'An app with the main screens and data connections your service needs.',
+		features: ['Up to 12 screens', 'Authentication', 'Database integration', 'Admin-ready structure'],
+		popular: true,
+	},
+	{
+		name: 'Extended app',
+		price: 47000,
+		description: 'A wider scope for products with additional features and integrations.',
+		features: ['Custom features', 'API integration', 'Push notifications', 'Extended support'],
+	},
+];
+---
+
+<BaseLayout title={`${title} Services | Ismael NJATONIRINA`} description={subtitle}>
+	<ServiceDetail
+		title={title}
+		kicker="Mobile Development"
+		subtitle={subtitle}
+		heroText="Build the core experience first, test it with real users, then expand with confidence."
+		problems={problems}
+		process={process}
+		offers={offers}
+	/>
+</BaseLayout>

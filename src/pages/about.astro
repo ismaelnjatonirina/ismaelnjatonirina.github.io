@@ -1,0 +1,1697 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
+
+const education = [
+	{
+		degree: 'MSc in Enterprise Security & Digital Forensics',
+		school: 'University of Technology, Mauritius',
+		year: '2024 — 2026 ',
+	},
+	{
+		degree: 'Master 1 in Business Computing, Software Engineering & Artificial Intelligence',
+		school: 'Institut Supérieur Polytechnique de Madagascar',
+		year: '2022 — 2023',
+	},
+	{
+		degree: 'BSc in Business Computing, Software Engineering & Artificial Intelligence',
+		school: 'Institut Supérieur Polytechnique de Madagascar',
+		year: '2019 — 2022',
+	},
+];
+
+const skillGroups = [
+	{
+		id: 'ai',
+		number: '01',
+		title: 'Automation & AI',
+		skills: ['Make.com', 'n8n', 'Python', 'LLM & AI', 'Email Automation', 'Process Automation', 'Chatbot'],
+	},
+	{
+		id: 'frontend',
+		number: '02',
+		title: 'Frontend Development',
+		skills: ['React', 'Next.js', 'AngularJS', 'Vue.js', 'HTML5', 'Tailwind CSS', 'Framer Motion', 'Shadcn UI'],
+	},
+	{
+		id: 'backend',
+		number: '03',
+		title: 'Backend Development',
+		skills: ['Node.js', 'PHP', 'Symfony', 'Python', 'REST API', 'Supabase', 'MySQL / MariaDB', 'MongoDB', 'PostgreSQL', 'GraphQL'],
+	},
+	{
+		id: 'mobile',
+		number: '04',
+		title: 'Mobile Development',
+		skills: ['Flutter', 'React Native', 'Firebase'],
+	},
+	{
+		id: 'desktop',
+		number: '05',
+		title: 'Desktop Software',
+		skills: ['C#', '.NET', 'Docker', 'AWS', 'Unity'],
+	},
+];
+
+const skillIconPaths: Record<string, string> = {
+	Python: 'python/python-original.svg',
+	React: 'react/react-original.svg',
+	'React Native': 'react/react-original.svg',
+	'Next.js': 'nextjs/nextjs-original.svg',
+	AngularJS: 'angularjs/angularjs-original.svg',
+	'Vue.js': 'vuejs/vuejs-original.svg',
+	HTML5: 'html5/html5-original.svg',
+	'Tailwind CSS': 'tailwindcss/tailwindcss-original.svg',
+	'Node.js': 'nodejs/nodejs-original.svg',
+	PHP: 'php/php-original.svg',
+	Symfony: 'symfony/symfony-original.svg',
+	Supabase: 'supabase/supabase-original.svg',
+	'MySQL / MariaDB': 'mysql/mysql-original.svg',
+	MongoDB: 'mongodb/mongodb-original.svg',
+	PostgreSQL: 'postgresql/postgresql-original.svg',
+	GraphQL: 'graphql/graphql-plain.svg',
+	Flutter: 'flutter/flutter-original.svg',
+	Firebase: 'firebase/firebase-original.svg',
+	'C#': 'csharp/csharp-original.svg',
+	'.NET': 'dotnetcore/dotnetcore-original.svg',
+	Docker: 'docker/docker-original.svg',
+	AWS: 'amazonwebservices/amazonwebservices-original-wordmark.svg',
+	Unity: 'unity/unity-original.svg',
+};
+
+const deviconUrl = (skill: string) => {
+	const iconPath = skillIconPaths[skill];
+	return iconPath ? `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/${iconPath}` : undefined;
+};
+
+const hologramSkills = [
+	{ name: 'Python', position: 'hologram-node-one' },
+	{ name: 'React', position: 'hologram-node-two' },
+	{ name: 'Node.js', position: 'hologram-node-three' },
+	{ name: 'Flutter', position: 'hologram-node-four' },
+	{ name: 'Docker', position: 'hologram-node-five' },
+	{ name: 'PostgreSQL', position: 'hologram-node-six' },
+];
+---
+
+<BaseLayout
+	title="About Ismael NJATONIRINA | Software Developer in Mauritius"
+	description="Meet Ismael NJATONIRINA, a Mauritius-based software developer working across web, mobile apps, business software, and automation."
+>
+	<div class="stack gap-20">
+		<main class="about-page wrapper">
+			<section class="about-hero">
+				<div class="about-copy reveal-about">
+					<div class="about-badge">
+						<span></span>
+						About me
+					</div>
+
+					<h1>A software developer based in Mauritius.</h1>
+
+					<p>
+						I’m Ismael NJATONIRINA. I work across web and mobile development, business software,
+						and automation. My training in software engineering and business computing shapes
+						how I approach a project—from the interface people use to the systems behind it.
+					</p>
+
+					<div class="about-actions">
+						<CallToAction href="/service/">
+							View Services
+							<Icon icon="arrow-right" size="1.2em" />
+						</CallToAction>
+
+						<a href="/contact/" class="secondary-link">Contact me</a>
+					</div>
+				</div>
+
+				<div class="about-image reveal-about">
+					<img
+						width="1553"
+						height="968"
+						src="/assets/at-work.png"
+						alt="Ismael working on a digital project"
+					/>
+				</div>
+			</section>
+
+			<section class="about-section reveal-about">
+				<div class="section-label">
+					<span>01</span>
+					<h2>Background</h2>
+				</div>
+
+				<div class="content-card">
+					<p>
+						My studies span software engineering, business computing, enterprise security, and
+						digital forensics. That mix helps me consider the product, the people using it, and
+						the systems supporting it.
+					</p>
+
+					<p>
+						I like understanding the need before choosing the tools. Depending on the project,
+						that might mean a website, a mobile app, a business platform, or an automation that
+						takes repetitive work off someone’s hands.
+					</p>
+
+					<p>
+						I value clear conversations, steady progress, and a useful handover. The finished
+						product should make sense to the people who use it and be straightforward to
+						maintain.
+					</p>
+				</div>
+			</section>
+
+			<section class="about-section reveal-about">
+				<div class="section-label">
+					<span>02</span>
+					<h2>Education</h2>
+				</div>
+
+				<div class="education-list">
+					{
+						education.map((item) => (
+							<article class="education-card">
+								<div>
+									<h3>{item.degree}</h3>
+									<p>{item.school}</p>
+								</div>
+
+								<span>{item.year}</span>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="about-section skills-section reveal-about">
+					<div class="section-label">
+						<span>03</span>
+						<h2>Skills</h2>
+					</div>
+
+					<div class="skills-visual">
+
+						<!-- Background glow -->
+						<div class="skills-glow"></div>
+
+						<!-- Central developer terminal -->
+						<div class="skills-core">
+							<Icon icon="terminal-window" color="white" size="4.25rem" />
+						</div>
+
+						<!-- Orbital rings -->
+						<div class="orbit orbit-one"></div>
+						<div class="orbit orbit-two"></div>
+						<div class="orbit orbit-three"></div>
+
+						<div class="skills-hologram" aria-hidden="true">
+							{
+								hologramSkills.map(({ name, position }) => (
+									<div class={`hologram-node ${position}`}>
+										<img src={deviconUrl(name)} alt="" loading="lazy" decoding="async" />
+									</div>
+								))
+							}
+						</div>
+
+						{
+							skillGroups.map((group) => (
+								<div class={`skill-group skill-group-${group.id}`}>
+									<div class="skill-category">
+										<span class="skill-number">{group.number}</span>
+										<h3>{group.title}</h3>
+									</div>
+
+									<div class="skill-items">
+										{group.skills.map((skill) => (
+											<span>
+												{deviconUrl(skill) && (
+													<img src={deviconUrl(skill)} alt="" loading="lazy" decoding="async" />
+												)}
+												{skill}
+											</span>
+										))}
+									</div>
+								</div>
+							))
+						}
+
+						<!-- Connection lines -->
+						<svg
+							class="skills-lines"
+							viewBox="0 0 1000 700"
+							preserveAspectRatio="none"
+							aria-hidden="true"
+						>
+							<path d="M500 350 C480 260 420 180 280 100" />
+							<path d="M500 350 C530 260 610 180 760 110" />
+							<path d="M500 350 C410 360 250 390 140 480" />
+							<path d="M500 350 C580 380 720 430 860 500" />
+							<path d="M500 350 C500 470 490 560 500 640" />
+						</svg>
+
+					</div>
+				</section>
+			<section class="about-section availability-section reveal-about">
+				<div class="section-label">
+					<span>04</span>
+					<h2>Availability</h2>
+				</div>
+
+				<div class="availability-card">
+					<div class="availability-copy">
+						<div class="status-pill">
+							<span></span>
+							Open to selected projects
+						</div>
+
+						<h3>Based in Mauritius, open to remote work.</h3>
+
+						<p>
+							I’m available for on-site work in Mauritius and remote projects with teams
+							elsewhere.
+						</p>
+
+						<div class="availability-tags">
+							<span>On-site · Mauritius</span>
+							<span>Remote projects</span>
+							<span>Hybrid work</span>
+						</div>
+					</div>
+
+					<div class="location-card">
+						<div class="map-frame">
+							<img
+								src="/assets/mauritius-world-map.png"
+								alt="World map showing Mauritius in the Indian Ocean"
+								class="location-map"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+
+						<div class="location-info">
+							<div class="location-info-item">
+								<span class="location-icon">⌖</span>
+								<div>
+									<p>Current base</p>
+									<h3>Mauritius</h3>
+								</div>
+							</div>
+
+							<div class="location-info-item">
+								<span class="location-icon">◷</span>
+								<div>
+									<p>GMT+4</p>
+									<h3>Open to onsite & remote work</h3>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	gsap.from('.about-hero .reveal-about', {
+		y: 45,
+		opacity: 0,
+		duration: 1.1,
+		stagger: 0.15,
+		ease: 'power3.out',
+	});
+
+	gsap.from('.about-section', {
+		y: 50,
+		opacity: 0,
+		duration: 1,
+		stagger: 0.15,
+		ease: 'power3.out',
+		scrollTrigger: {
+			trigger: '.about-section',
+			start: 'top 78%',
+			once: true,
+		},
+	});
+
+	gsap.to('.about-image img', {
+		y: -10,
+		duration: 2.5,
+		repeat: -1,
+		yoyo: true,
+		ease: 'sine.inOut',
+	});
+</script>
+
+<style>
+
+/* ======================================================
+   SKILLS VISUAL EXPERIENCE
+   ====================================================== */
+
+.skills-section {
+	position: relative;
+}
+
+.skills-visual {
+	position: relative;
+	min-height: 48rem;
+	margin-top: 2rem;
+	overflow: hidden;
+	border-radius: 2rem;
+	border: 1px solid var(--gray-800);
+
+	background:
+		radial-gradient(
+			circle at 50% 50%,
+			rgba(117, 35, 180, 0.18),
+			transparent 22%
+		),
+		radial-gradient(
+			circle at 50% 60%,
+			rgba(34, 74, 140, 0.12),
+			transparent 40%
+		),
+		var(--gray-999);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.04),
+		var(--shadow-md);
+}
+
+/* Background glow */
+
+.skills-glow {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 28rem;
+	height: 28rem;
+
+	transform: translate(-50%, -50%);
+
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			rgba(0, 191, 255, 0.16),
+			rgba(132, 0, 255, 0.12) 35%,
+			rgba(255, 0, 170, 0.08) 55%,
+			transparent 72%
+		);
+
+	filter: blur(35px);
+	pointer-events: none;
+
+	animation: skills-glow-pulse 6s ease-in-out infinite;
+}
+
+/* ======================================================
+   CENTRAL CORE
+   ====================================================== */
+
+.skills-core {
+	position: absolute;
+	z-index: 5;
+
+	left: 50%;
+	top: 50%;
+
+	width: 10rem;
+	height: 10rem;
+
+	transform: translate(-50%, -50%);
+
+	display: grid;
+	place-items: center;
+
+	border-radius: 50%;
+
+	background:
+		linear-gradient(
+			145deg,
+			rgba(72, 220, 220, 0.75),
+			rgba(112, 51, 180, 0.8) 55%,
+			rgba(184, 0, 168, 0.9)
+		);
+
+	box-shadow:
+		0 0 40px rgba(105, 0, 200, 0.45),
+		0 0 90px rgba(0, 180, 255, 0.18),
+		inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+	animation: core-float 5s ease-in-out infinite;
+}
+
+.skills-hologram {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	perspective: 900px;
+	transform-style: preserve-3d;
+	pointer-events: none;
+}
+
+.hologram-node {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 3.6rem;
+	height: 3.6rem;
+	border: 1px solid rgba(101, 239, 255, 0.55);
+	border-radius: 1rem;
+	background:
+		linear-gradient(145deg, rgba(89, 235, 255, 0.2), rgba(115, 59, 201, 0.2)),
+		rgba(10, 20, 45, 0.48);
+	box-shadow:
+		0 0 14px rgba(60, 220, 255, 0.32),
+		inset 0 0 14px rgba(99, 215, 255, 0.14);
+	backdrop-filter: blur(7px);
+	transform-style: preserve-3d;
+	animation: hologram-float 5s ease-in-out infinite;
+	animation-delay: var(--hologram-delay, 0s);
+}
+
+.hologram-node img {
+	width: 2rem;
+	height: 2rem;
+	object-fit: contain;
+	filter: drop-shadow(0 0 8px rgba(107, 235, 255, 0.55));
+}
+
+.hologram-node-one {
+	top: 37%;
+	left: 41%;
+	--hologram-delay: -0.5s;
+}
+
+.hologram-node-two {
+	top: 37%;
+	left: 59%;
+	--hologram-delay: -1.3s;
+}
+
+.hologram-node-three {
+	top: 50%;
+	left: 36%;
+	--hologram-delay: -2.1s;
+}
+
+.hologram-node-four {
+	top: 50%;
+	left: 64%;
+	--hologram-delay: -2.8s;
+}
+
+.hologram-node-five {
+	top: 63%;
+	left: 41%;
+	--hologram-delay: -3.4s;
+}
+
+.hologram-node-six {
+	top: 63%;
+	left: 59%;
+	--hologram-delay: -4.1s;
+}
+
+/* ======================================================
+   ORBITS
+   ====================================================== */
+
+.orbit {
+	position: absolute;
+
+	left: 50%;
+	top: 50%;
+
+	border: 1px solid rgba(150, 80, 255, 0.24);
+
+	border-radius: 50%;
+
+	transform: translate(-50%, -50%);
+
+	pointer-events: none;
+}
+
+.orbit-one {
+	width: 23rem;
+	height: 9rem;
+
+	animation: orbit-drift-one 9s ease-in-out infinite alternate;
+}
+
+.orbit-two {
+	width: 32rem;
+	height: 15rem;
+
+	transform:
+		translate(-50%, -50%)
+		rotate(-6deg);
+
+	animation: orbit-drift-two 11s ease-in-out infinite alternate;
+}
+
+.orbit-three {
+	width: 45rem;
+	height: 23rem;
+
+	transform:
+		translate(-50%, -50%)
+		rotate(8deg);
+
+	border-color: rgba(113, 48, 170, 0.18);
+}
+
+/* ======================================================
+   SKILL GROUPS
+   ====================================================== */
+
+.skill-group {
+	position: absolute;
+	z-index: 4;
+
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+
+	max-width: 16rem;
+
+	transition:
+		transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+		filter 0.5s ease;
+}
+
+.skill-group:hover {
+	transform: translateY(-8px) scale(1.03);
+	filter: brightness(1.12);
+}
+
+.skill-category {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.skill-number {
+	display: inline-grid;
+	place-items: center;
+
+	width: 1.7rem;
+	height: 1.7rem;
+
+	border-radius: 0.45rem;
+
+	background: var(--accent-regular);
+
+	color: var(--accent-text-over);
+
+	font-size: 0.65rem;
+	font-weight: 900;
+}
+
+.skill-category h3 {
+	margin: 0;
+
+	color: var(--gray-0);
+
+	font-size: 0.9rem;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.skill-items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.skill-items span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+
+	padding: 0.42rem 0.7rem;
+
+	border-radius: 999rem;
+
+	border: 1px solid var(--gray-700);
+
+	background:
+		linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.07),
+			rgba(255, 255, 255, 0.02)
+		);
+
+	color: var(--gray-200);
+
+	font-size: 0.68rem;
+	font-weight: 700;
+
+	white-space: nowrap;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+	transition:
+		transform 0.3s ease,
+		border-color 0.3s ease,
+		background-color 0.3s ease;
+}
+
+.skill-items span img {
+	width: 1rem;
+	height: 1rem;
+	object-fit: contain;
+	flex: 0 0 auto;
+}
+
+.skill-items span:hover {
+	transform: translateY(-3px);
+
+	border-color: var(--accent-regular);
+
+	background:
+		var(--accent-subtle-overlay);
+
+	color: var(--gray-0);
+}
+
+/* ======================================================
+   GROUP POSITIONS
+   ====================================================== */
+
+.skill-group-ai {
+	top: 3.5rem;
+	left: 10%;
+}
+
+.skill-group-frontend {
+	top: 3.5rem;
+	right: 8%;
+}
+
+.skill-group-backend {
+	top: 21rem;
+	left: 5%;
+}
+
+.skill-group-mobile {
+	top: 23rem;
+	right: 5%;
+}
+
+.skill-group-desktop {
+	bottom: 3.5rem;
+	left: 50%;
+
+	transform: translateX(-50%);
+}
+
+.skill-group-desktop:hover {
+	transform:
+		translateX(-50%)
+		translateY(-8px)
+		scale(1.03);
+}
+
+/* ======================================================
+   SVG CONNECTIONS
+   ====================================================== */
+
+.skills-lines {
+	position: absolute;
+
+	inset: 0;
+
+	width: 100%;
+	height: 100%;
+
+	z-index: 2;
+
+	pointer-events: none;
+}
+
+.skills-lines path {
+	fill: none;
+
+	stroke: rgba(120, 70, 220, 0.28);
+
+	stroke-width: 1.5;
+
+	stroke-dasharray: 8 10;
+
+	animation: line-flow 8s linear infinite;
+}
+
+/* ======================================================
+   ANIMATIONS
+   ====================================================== */
+
+@keyframes core-float {
+	0%,
+	100% {
+		transform:
+			translate(-50%, -50%)
+			translateY(0);
+	}
+
+	50% {
+		transform:
+			translate(-50%, -50%)
+			translateY(-12px);
+	}
+}
+
+@keyframes core-float-mobile {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-5px);
+	}
+}
+
+@keyframes hologram-float {
+	0%,
+	100% {
+		transform: translate(-50%, -50%) translateZ(24px) rotateX(-12deg) rotateY(18deg);
+	}
+
+	50% {
+		transform: translate(-50%, calc(-50% - 9px)) translateZ(55px) rotateX(12deg) rotateY(-16deg);
+	}
+}
+
+@keyframes hologram-mobile-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-4px);
+	}
+}
+
+@keyframes skills-glow-pulse {
+	0%,
+	100% {
+		transform:
+			translate(-50%, -50%)
+			scale(0.95);
+
+		opacity: 0.7;
+	}
+
+	50% {
+		transform:
+			translate(-50%, -50%)
+			scale(1.08);
+
+		opacity: 1;
+	}
+}
+
+@keyframes orbit-drift-one {
+	from {
+		transform:
+			translate(-50%, -50%)
+			rotate(-3deg);
+	}
+
+	to {
+		transform:
+			translate(-50%, -50%)
+			rotate(3deg);
+	}
+}
+
+@keyframes orbit-drift-two {
+	from {
+		transform:
+			translate(-50%, -50%)
+			rotate(-9deg);
+	}
+
+	to {
+		transform:
+			translate(-50%, -50%)
+			rotate(-2deg);
+	}
+}
+
+@keyframes line-flow {
+	to {
+		stroke-dashoffset: -120;
+	}
+}
+
+/* ======================================================
+   LIGHT MODE
+   ====================================================== */
+
+:global(html[data-theme='light']) .skills-visual {
+	border-color: rgba(65, 70, 95, 0.2);
+
+	background:
+		radial-gradient(
+			circle at 50% 50%,
+			rgba(125, 40, 200, 0.1),
+			transparent 24%
+		),
+		radial-gradient(
+			circle at 50% 60%,
+			rgba(50, 120, 255, 0.07),
+			transparent 45%
+		),
+		rgba(255, 255, 255, 0.72);
+
+	box-shadow:
+		0 20px 60px rgba(50, 30, 80, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:global(html[data-theme='light']) .skill-category h3 {
+	color: var(--gray-900);
+}
+
+:global(html[data-theme='light']) .skill-items span {
+	border-color: rgba(80, 80, 110, 0.18);
+
+	background: rgba(255, 255, 255, 0.72);
+
+	color: var(--gray-700);
+}
+
+:global(html[data-theme='light']) .orbit {
+	border-color: rgba(110, 70, 180, 0.2);
+}
+
+:global(html[data-theme='light']) .skills-lines path {
+	stroke: rgba(110, 60, 190, 0.28);
+}
+
+/* ======================================================
+   TABLET
+   ====================================================== */
+
+@media (max-width: 70em) {
+	.skills-visual {
+		min-height: 52rem;
+	}
+
+	.skill-group-ai {
+		left: 4%;
+	}
+
+	.skill-group-frontend {
+		right: 4%;
+	}
+
+	.skill-group-backend {
+		left: 3%;
+	}
+
+	.skill-group-mobile {
+		right: 3%;
+	}
+}
+
+/* ======================================================
+   MOBILE
+   ====================================================== */
+
+@media (max-width: 50em) {
+	.about-page {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.skills-section,
+	.skills-visual {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.skills-visual {
+		min-height: auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+		width: 100%;
+		padding: 1.25rem 1rem;
+		overflow: hidden;
+	}
+
+	.skills-glow {
+		top: 5rem;
+		width: 16rem;
+		height: 16rem;
+	}
+
+	.skills-core {
+		position: relative;
+		left: auto;
+		top: auto;
+		z-index: 2;
+		width: 7rem;
+		height: 7rem;
+		margin: 0.25rem auto 0;
+		transform: none;
+		animation: core-float-mobile 5s ease-in-out infinite;
+		order: -1;
+	}
+
+	.skills-hologram {
+		position: relative;
+		inset: auto;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: repeat(3, 3.25rem);
+		justify-content: center;
+		gap: 0.65rem;
+		width: 100%;
+		margin: 0 auto 0.5rem;
+	}
+
+	.hologram-node {
+		position: relative;
+		top: auto;
+		left: auto;
+		width: 3.25rem;
+		height: 3.25rem;
+		animation: hologram-mobile-float 5s ease-in-out infinite;
+	}
+
+	.skill-group {
+		position: relative;
+		top: auto;
+		right: auto;
+		bottom: auto;
+		left: auto;
+		z-index: 1;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		max-width: none;
+		padding: 1rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem;
+		background: rgba(255, 255, 255, 0.025);
+	}
+
+	.skill-group-desktop {
+		transform: none;
+	}
+
+	.skill-group-desktop:hover {
+		transform: translateY(-5px);
+	}
+
+	.orbit,
+	.skills-lines {
+		display: none;
+	}
+
+	.skill-category h3 {
+		font-size: 0.95rem;
+	}
+
+	.skill-items span {
+		font-size: 0.65rem;
+	}
+}
+
+@media (max-width: 23em) {
+	.skills-visual {
+		padding: 1rem 0.75rem;
+	}
+
+	.skill-group {
+		padding: 0.85rem;
+	}
+
+	.skills-core {
+		width: 6rem;
+		height: 6rem;
+	}
+
+	.skills-hologram {
+		grid-template-columns: repeat(3, 2.9rem);
+		gap: 0.5rem;
+	}
+
+	.hologram-node {
+		width: 2.9rem;
+		height: 2.9rem;
+	}
+}
+
+/* ======================================================
+   REDUCED MOTION
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.skills-core,
+	.skills-glow,
+	.hologram-node,
+	.orbit,
+	.skills-lines path {
+		animation: none !important;
+	}
+
+	.skill-group,
+	.skill-items span {
+		transition: none;
+	}
+}
+
+
+
+
+
+
+
+
+	.about-page {
+		display: grid;
+		gap: 6rem;
+	}
+
+	.about-hero {
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+		padding-top: 2rem;
+	}
+
+	.about-copy {
+		max-width: 46rem;
+	}
+
+	.about-badge {
+		width: fit-content;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.65rem 1rem;
+		margin-bottom: 2rem;
+		border: 1px solid var(--gray-700);
+		border-radius: 999rem;
+		color: var(--gray-100);
+		background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
+		box-shadow: var(--shadow-md);
+	}
+
+	.about-badge span {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: var(--accent-regular);
+		box-shadow: 0 0 20px var(--accent-regular);
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 6.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.06em;
+		margin-bottom: 1.5rem;
+	}
+
+	.about-copy > p {
+		color: var(--gray-300);
+		font-size: clamp(1.1rem, 2vw, 1.35rem);
+		line-height: 1.6;
+		max-width: 42rem;
+	}
+
+	.about-actions {
+		margin-top: 2rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		align-items: center;
+	}
+
+	.secondary-link {
+		color: var(--gray-200);
+		text-decoration: none;
+		padding: 0.9rem 1rem;
+	}
+
+	.secondary-link:hover {
+		color: var(--accent-regular);
+	}
+
+	.about-image {
+		overflow: hidden;
+		border-radius: 2rem;
+		border: 1px solid var(--gray-800);
+		box-shadow: var(--shadow-md);
+		background: var(--gradient-subtle);
+	}
+
+	.about-image img {
+		width: 100%;
+		height: 100%;
+		min-height: 22rem;
+		object-fit: cover;
+		display: block;
+		transform: scale(1.03);
+	}
+
+	.about-section {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.section-label {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.section-label span {
+		width: 3rem;
+		height: 3rem;
+		display: grid;
+		place-items: center;
+		border-radius: 1rem;
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		font-weight: 900;
+	}
+
+	.section-label h2 {
+		font-size: clamp(2rem, 5vw, 3.5rem);
+		letter-spacing: -0.04em;
+	}
+
+	.content-card,
+	.skills-card,
+	.education-card {
+		border: 1px solid var(--gray-800);
+		border-radius: 1.5rem;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+			radial-gradient(var(--gray-900), var(--gray-999) 150%);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.content-card,
+	.skills-card {
+		padding: 2rem;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.content-card p,
+	.skills-card p,
+	.education-card p {
+		color: var(--gray-300);
+		line-height: 1.7;
+	}
+
+	.education-list {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.education-card {
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		justify-content: space-between;
+		transition:
+			transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+			border-color 0.6s ease,
+			box-shadow 0.6s ease;
+	}
+
+	.education-card:hover {
+		transform: translateY(-6px);
+		border-color: var(--accent-regular);
+		box-shadow: var(--shadow-md);
+	}
+
+	.education-card h3 {
+		font-size: var(--text-xl);
+		margin-bottom: 0.5rem;
+	}
+
+	.education-card > span {
+		color: var(--accent-regular);
+		font-weight: 800;
+	}
+
+	.skill-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+
+	.skill-pills span {
+		padding: 0.55rem 0.9rem;
+		border-radius: 999rem;
+		background: rgba(255, 255, 255, 0.08);
+		color: var(--gray-100);
+		font-weight: 700;
+		font-size: var(--text-sm);
+		transition:
+			transform 0.3s ease,
+			background-color 0.3s ease;
+	}
+
+	.skill-pills span:hover {
+		transform: translateY(-3px);
+		background: rgba(255, 255, 255, 0.15);
+	}
+
+	@media (min-width: 50em) {
+	.about-hero {
+		grid-template-columns: 1fr 0.85fr;
+		padding-top: 4rem;
+	}
+
+	.about-section {
+		display: grid;
+		gap: 1.5rem;
+		align-items: start;
+	}
+
+	.section-label {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		min-width: 0;
+	}
+	.section-label h2 {
+		font-size: clamp(1.8rem, 4vw, 3rem);
+		line-height: 1;
+		letter-spacing: -0.05em;
+		white-space: nowrap;
+	}
+	.section-label span {
+		width: 2.4rem;
+		height: 2.4rem;
+		flex: 0 0 2.4rem;
+		font-size: 0.8rem;
+	}
+	.education-card {
+		flex-direction: row;
+		align-items: center;
+	}
+}
+	.content-card,
+	.skills-card,
+	.education-list,
+	.availability-card {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.content-card,
+	.skills-card {
+		padding: 1.75rem;
+	}
+	.availability-card {
+	display: grid;
+	gap: 1.5rem;
+	padding: 2rem;
+	border: 1px solid var(--gray-800);
+	border-radius: 2rem;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-sm);
+}
+
+.availability-copy h3 {
+	font-size: var(--text-2xl);
+	margin: 1.25rem 0 1rem;
+}
+
+.availability-copy p {
+	color: var(--gray-300);
+	line-height: 1.7;
+}
+
+.status-pill {
+	width: fit-content;
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.55rem 0.85rem;
+	border-radius: 999rem;
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--gray-100);
+	font-weight: 700;
+}
+
+.status-pill span {
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	background: var(--accent-regular);
+	box-shadow: 0 0 18px var(--accent-regular);
+}
+
+.availability-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+}
+
+.availability-tags span {
+	padding: 0.55rem 0.85rem;
+	border-radius: 999rem;
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--gray-100);
+	font-weight: 700;
+	font-size: var(--text-sm);
+}
+.location-card {
+	position: relative;
+	min-height: 28rem;
+	overflow: hidden;
+	border-radius: 2rem;
+	border: 1px solid var(--gray-800);
+	background:
+		radial-gradient(circle at 50% 25%, rgba(160, 95, 255, 0.14), transparent 34%),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-md);
+	display: grid;
+	gap: 1rem;
+	padding: 1.25rem;
+}
+
+.map-frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: 1.5rem;
+	border: 1px solid var(--gray-800);
+	background: rgba(255, 255, 255, 0.04);
+	display: grid;
+	place-items: center;
+	min-height: 20rem;
+}
+
+.map-frame::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at 60% 55%, rgba(160, 95, 255, 0.18), transparent 28%),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+	pointer-events: none;
+	z-index: 2;
+}
+
+.location-map {
+	width: min(100%, 34rem);
+	height: auto;
+	display: block;
+	object-fit: contain;
+	filter:
+		drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35))
+		saturate(0.95);
+	animation: map-float 3s ease-in-out infinite;
+}
+
+.location-info {
+	display: grid;
+	gap: 1rem;
+	padding: 1rem;
+	border-radius: 1.5rem;
+	border: 1px solid var(--gray-800);
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+}
+
+.location-info-item {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.location-icon {
+	width: 2.6rem;
+	height: 2.6rem;
+	display: grid;
+	place-items: center;
+	border-radius: 999rem;
+	border: 1px solid var(--accent-regular);
+	color: var(--accent-regular);
+	background: var(--accent-subtle-overlay);
+	font-size: 1.25rem;
+	box-shadow: 0 0 24px rgba(160, 95, 255, 0.22);
+}
+
+.location-info p {
+	color: var(--gray-400);
+	font-size: var(--text-sm);
+	margin-bottom: 0.2rem;
+}
+
+.location-info h3 {
+	color: var(--gray-0);
+	font-size: var(--text-lg);
+	line-height: 1.2;
+}
+
+@keyframes map-float {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+
+	50% {
+		transform: translateY(-10px) scale(1.015);
+	}
+}
+
+@media (min-width: 50em) {
+	.location-info {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.location-info-item + .location-info-item {
+		border-left: 1px solid var(--gray-800);
+		padding-left: 1rem;
+	}
+}
+/*	.location-card {
+	position: relative;
+	min-height: 24rem;
+	overflow: hidden;
+	border-radius: 2rem;
+	border: 1px solid var(--gray-800);
+	background:
+		radial-gradient(circle at 50% 30%, rgba(160, 95, 255, 0.12), transparent 30%),
+		radial-gradient(var(--gray-900), var(--gray-999) 150%);
+	box-shadow: var(--shadow-md);
+	display: grid;
+	place-items: center;
+}
+
+
+/*	.globe {
+	position: relative;
+	width: 16rem;
+	height: 16rem;
+	margin-bottom: 3rem;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 35% 25%, rgba(255,255,255,0.32), transparent 17%),
+		linear-gradient(135deg, #143c86, #0876a5 55%, #00b7d8);
+	box-shadow:
+		inset -35px -35px 60px rgba(0, 0, 0, 0.35),
+		inset 20px 20px 40px rgba(255, 255, 255, 0.08),
+		0 0 60px rgba(0, 213, 255, 0.18);
+	overflow: hidden;
+	animation: globe-float 3s ease-in-out infinite;
+}
+
+.globe::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background:
+		linear-gradient(90deg, transparent 49%, rgba(255,255,255,0.14) 50%, transparent 51%),
+		linear-gradient(transparent 49%, rgba(255,255,255,0.12) 50%, transparent 51%);
+	background-size: 3.2rem 100%, 100% 3.2rem;
+	opacity: 0.4;
+	z-index: 2;
+}
+/*
+/* Continents stylisés : Afrique + Europe + Madagascar
+.globe::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background:
+		radial-gradient(ellipse at 54% 42%, #1f6f5b 0 12%, transparent 12.5%),
+		radial-gradient(ellipse at 49% 58%, #1f6f5b 0 18%, transparent 18.5%),
+		radial-gradient(ellipse at 63% 72%, #1f6f5b 0 5%, transparent 5.5%),
+		radial-gradient(ellipse at 66% 55%, #1f6f5b 0 4%, transparent 4.5%);
+	opacity: 0.9;
+	filter: blur(0.2px);
+	z-index: 1;
+}
+
+.globe-grid {
+	position: absolute;
+	inset: 1.2rem;
+	border-radius: 50%;
+	border: 1px solid rgba(255,255,255,0.16);
+	z-index: 3;
+}
+
+.globe-grid::before,
+.globe-grid::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1px solid rgba(255,255,255,0.1);
+}
+
+.globe-grid::before {
+	transform: scaleX(0.55);
+}
+
+.globe-grid::after {
+	transform: scaleX(0.25);
+}
+
+.globe-highlight {
+	position: absolute;
+	top: 2.2rem;
+	left: 3rem;
+	width: 4rem;
+	height: 4rem;
+	border-radius: 50%;
+	background: rgba(255,255,255,0.22);
+	filter: blur(18px);
+	z-index: 4;
+}
+
+.mauritius-pin {
+	position: absolute;
+	right: 2.7rem;
+	bottom: 3.8rem;
+	z-index: 6;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.4rem 0.6rem;
+	border-radius: 999rem;
+	background: rgba(0, 0, 0, 0.55);
+	border: 1px solid rgba(255,255,255,0.16);
+	backdrop-filter: blur(10px);
+	box-shadow: var(--shadow-sm);
+}
+
+.mauritius-pin span {
+	width: 0.65rem;
+	height: 0.65rem;
+	border-radius: 50%;
+	background: var(--accent-regular);
+	box-shadow:
+		0 0 0 7px var(--accent-subtle-overlay),
+		0 0 18px var(--accent-regular);
+	animation: pin-pulse 1.8s infinite ease-in-out;
+}
+
+.mauritius-pin strong {
+	color: var(--gray-0);
+	font-size: 0.75rem;
+} */
+
+/* Bloc texte sans fond gris 
+.location-info {
+	position: absolute;
+	left: 1.5rem;
+	right: 1.5rem;
+	bottom: 1.4rem;
+
+	transform: translateY(25px);
+	text-align: center;
+	background: transparent;
+	border: 0;
+	backdrop-filter: none;
+	padding: 0;
+}
+
+.location-info p {
+	color: var(--accent-regular);
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	font-size: var(--text-sm);
+	font-weight: 800;
+	margin-bottom: 0.3rem;
+}
+
+.location-info h3 {
+	font-size: clamp(1.8rem, 4vw, 2.6rem);
+	line-height: 1;
+	margin-bottom: 0.45rem;
+	color: var(--gray-0);
+}
+
+.location-info span {
+	color: var(--gray-300);
+	font-size: var(--text-sm);
+}
+*/
+/* @keyframes globe-float {
+	0%,
+	100% {
+		transform: translateY(0) rotate(-6deg);
+	}
+
+	50% {
+		transform: translateY(-10px) rotate(-3deg);
+	}
+}
+
+@keyframes pin-pulse {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+
+	50% {
+		transform: scale(1.22);
+	}
+} */
+
+@media (min-width: 50em) {
+	.availability-card {
+		grid-template-columns: 1fr 1fr;
+		align-items: stretch;
+	}
+}
+</style>
